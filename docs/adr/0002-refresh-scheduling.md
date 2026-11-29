@@ -7,6 +7,8 @@
 
 运营者于 2026-11-15 经 Cloudflare API 核实：账号 **1/5** 个 Free Cron 槽位已使用，只有 `yourfeed-member-001` 配有 `*/15 * * * *`。`yourfeed`、`yourfeed-control`、preview 及其他 Worker 均没有 cron。这是任务提供的运营证据，本轮没有访问远程配置。
 
+2026-11-29 更新：`yourfeed-member-001` 已在第一阶段下线，其 cron 已暂停。
+
 Cloudflare 官方 [Workers Limits](https://developers.cloudflare.com/workers/platform/limits/)（本轮读取核对）规定 Free 每账号 5 个 Cron Triggers、每次 10ms CPU、50 次子请求。网络等待不计 CPU，但解析仍计 CPU。[Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) 通过 scheduled handler 执行。槽位限制的是计时规则数量，不是用户刷新次数；每成员一个 cron 会在五个实例后用尽账号槽位，不能扩展到更多成员。
 
 ## 本轮决定

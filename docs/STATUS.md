@@ -1,5 +1,11 @@
 # 当前项目状态
 
+## 2026-11-29（UTC+7）— 旧实例下线（第一阶段）
+
+- 经 Alan 批准，运维负责人已将旧实例下线。唯一生产入口为 [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)，Worker 为 `yourfeed-app`。
+- 已解绑 `yourfeed`（`yourfeed.alanzhu.dev`）、`yourfeed-member-001`（`yourfeed-m1.alanzhu.dev`）和 `yourfeed-control`（`yourfeed-control.alanzhu.dev`）的自定义域名。控制服务的 `/operator` Access 入口及 workers.dev 预览实例 `yourfeed-app-preview` 均已停用。
+- 退役实例的定时任务已暂停，workers.dev 入口已关闭。对应的 Worker 和 D1 数据库保留至 2026-12-13 之后再删除。
+
 ## 2026-11-29（UTC+7）— 首次使用引导文案与空库按钮（yourfeed-app）
 
 - Alan 于 17:54（UTC+7）批准合并 [PR #32](https://github.com/alanxiaofeifei/yourfeed/pull/32)，并仅部署到生产站 [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)。**未部署** `yourfeed` 与 `yourfeed-member-001`。
