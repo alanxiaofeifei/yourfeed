@@ -1,7 +1,7 @@
 import type {D1Database} from '@cloudflare/workers-types';
 import {operatorPage} from './operator-page';
 
-export interface ControlEnv {CONTROL_DB:D1Database;CONTROL_ADMIN_SECRET:string;MAX_TENANTS?:string;SELF_HOST_URL?:string;}
+export interface ControlEnv {CONTROL_DB:D1Database;CONTROL_ADMIN_SECRET:string;MAX_TENANTS?:string;SELF_HOST_URL?:string;OPERATOR_PAGE_ENABLED?:string;}
 interface Slot {id:string;origin:string;database_id:string;token_hash:string;state:string;owner_email:string|null;member_id:string|null;request_id:string|null;expires_at:number|null;epoch:number;created_at:number;updated_at:number;}
 class Failure extends Error {constructor(public status:number,message:string){super(message);}}
 const encoder=new TextEncoder();
@@ -99,7 +99,7 @@ export default {
     const ready=tables.results.length===3&&typeof env.CONTROL_ADMIN_SECRET==='string'&&env.CONTROL_ADMIN_SECRET.length>=43;
     return json({service:'yourfeed-hosting',ready,capacity},ready?200:503);
    }
-   if(path==='/operator'&&request.method==='GET')return operatorPage();
+   if(path==='/operator'&&request.method==='GET'&&env.OPERATOR_PAGE_ENABLED==='true')return operatorPage();
    if(!['/admin','/internal/policy','/internal/activate'].includes(path))return json({error:'Not found'},404);
    if(request.method!=='POST')return json({error:'POST required'},405);
    const {raw,data}=await body(request),now=Date.now();

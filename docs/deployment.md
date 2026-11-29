@@ -1,6 +1,6 @@
 # Deploy and configure sign-in / 部署与登录
 
-For the separate open-signup service (`HOSTING_MODE=multi`), use the [multi-tenant deployment procedure](hosting.md#multi-tenant-deployment-and-operator-commands) and its explicit `wrangler.multi*.jsonc` configurations. Its auth D1 and tenant Durable Objects are independent of the standalone/invited deployments described below. The ordinary `npm run deploy` command targets the existing standalone flow and must not be used to publish the new service.
+For the separate open-signup service (`HOSTING_MODE=multi`), use the [multi-tenant deployment procedure](hosting.md#multi-tenant-deployment-and-operator-commands) and its `wrangler.multi.jsonc` configuration. Its auth D1 and tenant Durable Objects are independent of the standalone/invited deployments described below. The ordinary `npm run deploy` command targets the existing standalone flow and must not be used to publish the new service.
 
 ## Cloudflare Deploy Button
 
@@ -44,7 +44,7 @@ An HTTP 200 response from the send API means the provider **accepted** the messa
 ```sh
 npm ci
 npx wrangler login
-npx wrangler d1 create yourfeed
+npx wrangler d1 create yourfeed-example
 # Put the returned database_id in your private wrangler.jsonc.
 cp .env.example .dev.vars
 # For local development only: AUTH_BASE_URL=http://localhost:5173

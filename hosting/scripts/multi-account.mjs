@@ -3,10 +3,10 @@ import {spawnSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync,mkdirSync,chmodSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 const [target,action,value]=process.argv.slice(2);
-if(!['preview','production'].includes(target)||!['list','approve','delete','cap'].includes(action))throw Error('Usage: node hosting/scripts/multi-account.mjs preview|production list|approve EMAIL|delete EMAIL|cap NUMBER');
-const config='wrangler.multi'+(target==='preview'?'.preview':'')+'.jsonc';
+if(target!=='production'||!['list','approve','delete','cap'].includes(action))throw Error('Usage: node hosting/scripts/multi-account.mjs production list|approve EMAIL|delete EMAIL|cap NUMBER');
+const config='wrangler.multi.jsonc';
 const manifest=JSON.parse(readFileSync(config,'utf8'));
-const expected=target==='preview'?'yourfeed-app-preview':'yourfeed-app';
+const expected='yourfeed-app';
 if(manifest.name!==expected||manifest.d1_databases?.[0]?.database_name!==expected||manifest.d1_databases[0].binding!=='AUTH_DB')throw Error('Unsafe target configuration');
 if(action==='cap'){
  const n=Number(value);if(!Number.isSafeInteger(n)||n<0||n>10000)throw Error('Capacity must be 0–10000');

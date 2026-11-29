@@ -2,34 +2,32 @@
 
 ## Status 2026-11-29
 
-Only `yourfeed-app` is live, at [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/). Phase 1 retired `yourfeed-app-preview`, `yourfeed-control` (including its `/operator` Access flow), `yourfeed-member-001` and the original `yourfeed` Worker. Their custom domains were unbound, crons paused and workers.dev disabled. The Workers and D1 databases are retained pending deletion after 2026-12-13. The preview commands below are historical until the preview config is removed in a follow-up.
+Only `yourfeed-app` is live, at [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/). Phase 1 retired `yourfeed-app-preview`, `yourfeed-control` (including its `/operator` Access flow), `yourfeed-member-001` and the original `yourfeed` Worker. Their custom domains were unbound, crons paused and workers.dev disabled. The retired Workers and their D1 databases have been backed up. Deletion requires Alan’s confirmation on or after 2026-12-13.
 
 ## Open self-service signup (issue #28)
 
-The separate **[yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)** service is deployed ([PR #29](https://github.com/alanxiaofeifei/yourfeed/pull/29), verified release details in [STATUS](STATUS.md)) and uses `HOSTING_MODE=multi`: one Worker, one shared authentication D1 (`AUTH_DB`), and one SQLite Durable Object (`TENANT_FEEDS`, `new_sqlite_classes`) per verified Better Auth user ID. Existing `yourfeed`, member-001 and invitation control resources retain their independent architecture below; this release does not migrate them. New users start with an empty library. Email OTP via Resend is the initial sign-in method; Google is hidden unless explicitly enabled.
+The separate **[yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)** service is deployed ([PR #29](https://github.com/alanxiaofeifei/yourfeed/pull/29), verified release details in [STATUS](STATUS.md)) and uses `HOSTING_MODE=multi`: one Worker, one shared authentication D1 (`AUTH_DB`), and one SQLite Durable Object (`TENANT_FEEDS`, `new_sqlite_classes`) per verified Better Auth user ID. New users start with an empty library. Email OTP via Resend is the initial sign-in method; Google is hidden unless explicitly enabled.
 
 The shared D1 contains only authentication, atomic account capacity, approved emails, deletion requests and cron state. A SQLite trigger rejects a new account atomically when `MAX_ACCOUNTS` (default 10) is reached, including concurrent OTP/OAuth registrations. Existing accounts and approved mailboxes bypass capacity. Before generating or sending an OTP, the server also checks capacity and returns a localized application link addressed to `alan.xiaofei224@gmail.com`, with the entered email in the body. Availability is checked again at actual account creation, so an OTP is not a reservation. Account availability necessarily reveals registration/capacity information and is rate limited.
 
 Every business API call authenticates in the Worker and invokes exactly one tenant DO RPC, carrying the verified identity independently of browser headers. Its D1-compatible SQLite adapter runs existing app migrations on first use and executes batches atomically with `transactionSync`; FTS5 trigram and JSON functions are covered by workerd tests. The encryption key is HKDF-SHA256 derived from the master key and immutable user ID, with a tenant-specific secret namespace. No operator AI/YouTube credential, including `FREE_AI_GROQ_API_KEY`, is passed into business code. The optional keyless free channel retains its per-tenant daily limit; this service does not use an operator Groq supplement. Hosting administrators can still access platform resources; this is not end-to-end encryption.
 
-One production cron (`*/30 * * * *`) round-robins one account per run, with at most two queued account deletions. Background source fetching/AI remain separately opt-in, one source per tenant tick; the existing hosted daily, source, storage and retention limits also apply. The preview has no scheduled trigger and has a guarded cron fixture endpoint. Free-plan limits are shared with other projects: DO requests 100,000/day, SQLite 5 million rows read/day, 100,000 rows written/day and 5 GB total storage; five account-wide cron triggers. Reaching a quota fails operations; no automatic paid upgrade is performed. See [Cloudflare pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/).
+One production cron (`*/30 * * * *`) round-robins one account per run, with at most two queued account deletions. Background source fetching/AI remain separately opt-in, one source per tenant tick; the existing hosted daily, source, storage and retention limits also apply. The local workerd test harness exercises the scheduler. Free-plan limits are shared with other projects: DO requests 100,000/day, SQLite 5 million rows read/day, 100,000 rows written/day and 5 GB total storage; five account-wide cron triggers. Reaching a quota fails operations; no automatic paid upgrade is performed. See [Cloudflare pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/).
 
 ### Multi-tenant deployment and operator commands
 
-Configurations are `wrangler.multi.preview.jsonc` (only `yourfeed-app-preview`) and `wrangler.multi.jsonc` (only `yourfeed-app`, custom domain `yourfeed-app.alanzhu.dev`). Their D1 binding is `AUTH_DB`, never an existing instance DB. Create the named empty database, put its returned ID in the matching config, then run:
+The production config `wrangler.multi.jsonc` targets Worker `yourfeed-app`, the custom domain `yourfeed-app.alanzhu.dev`, and D1 database `yourfeed-app` through the `AUTH_DB` binding. CI builds this config locally. For an approved production release, check the target and backup first, then run:
 
 ```sh
-npx wrangler d1 migrations apply AUTH_DB --remote --config wrangler.multi.preview.jsonc
-YOURFEED_WRANGLER_CONFIG=wrangler.multi.preview.jsonc npm run build
+npx wrangler d1 migrations apply AUTH_DB --remote --config wrangler.multi.jsonc
+YOURFEED_WRANGLER_CONFIG=wrangler.multi.jsonc npm run build
 npx wrangler deploy --config dist/server/wrangler.json
-# For production, substitute wrangler.multi.jsonc in the migration/build commands.
 ```
 
-Use independent `AUTH_SECRET` and `APP_ENCRYPTION_KEY` Secrets for each target, piped from `openssl rand -hex 32` directly to `wrangler secret put NAME --config CONFIG`. Back up the encryption master key privately if ongoing recovery is required. Pipe the authorized Resend key from the local environment; `AUTH_EMAIL_FROM=YourFeed <login@mail.alanzhu.dev>` is a plain variable. No provider AI keys belong in these Workers. The preview-only `AUTH_TEST_FIXTURE_OTP` Secret applies solely to synthetic `@example.test` mailboxes when both deployment marker and exact preview origin match. It must be absent in production. Do not use real recipient addresses for acceptance.
+Store independent `AUTH_SECRET` and `APP_ENCRYPTION_KEY` values and the authorized Resend key in Worker Secrets for `yourfeed-app`. Keep provider AI keys out of this Worker. Back up the encryption master key privately. `AUTH_EMAIL_FROM=YourFeed <login@mail.alanzhu.dev>` is a plain variable. The local test suite captures OTP delivery in memory.
 
 ```sh
-node hosting/scripts/multi-account.mjs preview list
-node hosting/scripts/multi-account.mjs preview approve c@example.test
+node hosting/scripts/multi-account.mjs production list
 node hosting/scripts/multi-account.mjs production approve person@example.com
 node hosting/scripts/multi-account.mjs production cap 15
 # Review, rebuild using wrangler.multi.jsonc, then deploy to apply the capacity var.
@@ -44,7 +42,7 @@ In Google Cloud Console → Google Auth Platform → Clients → existing YourFe
 
 ### Release and rollback
 
-Local checks and preview evidence are recorded in [STATUS](STATUS.md); they do not establish real email delivery or Google consent. The initial release passed all task gates and green CI; production anonymous smoke passed with no accounts created or real emails sent. Actual inbox delivery and Google consent still require operator verification. Preserve the independent preview for review. Code rollback uses `wrangler rollback VERSION --name yourfeed-app --config wrangler.multi.jsonc`; it does not undo D1 migrations or DO SQLite data. The initial release has no earlier functional production version. Its closed bootstrap rollback is `42e434f9-d258-4848-aa19-525d723f6cc8`: rolling back to it disables configured sign-in while leaving new D1/DO data intact. This is an emergency closure, not a database restore. Never point this service at an old instance database.
+Local checks and preview evidence are recorded in [STATUS](STATUS.md); they do not establish real email delivery or Google consent. The initial release passed all task gates and green CI; production anonymous smoke passed with no accounts created or real emails sent. Actual inbox delivery and Google consent still require operator verification. Code rollback uses `wrangler rollback VERSION --name yourfeed-app --config wrangler.multi.jsonc`; it does not undo D1 migrations or DO SQLite data. The initial release has no earlier functional production version. Its closed bootstrap rollback is `42e434f9-d258-4848-aa19-525d723f6cc8`: rolling back to it disables configured sign-in while leaving new D1/DO data intact. This is an emergency closure, not a database restore. Never point this service at an old instance database.
 
 ## Independent invited instances / 独立实例受邀托管
 
@@ -79,7 +77,7 @@ Do not copy the operator's `OPENAI_API_KEY`, DeepSeek, GLM, Gemini, Groq, NVIDIA
 6. Share the assigned instance/invitation URL privately. Configure Google callbacks for that origin, and a verified Resend sending domain for email codes. `onboarding@resend.dev` is not suitable for arbitrary invitees.
 7. The person's first verified local sign-in activates the reserved slot. Repeat OAuth callbacks or sign-in retries return to the same account. Missing personal API credentials prompt setup and do not use the operator's key.
 
-The `/operator` page is a small operator dashboard for listing slots, reserving invites and revoking access. It keeps the supplied operator secret in page memory only; use it only on your trusted control origin and close the page afterwards. Inviting returns a private instance URL to share manually; it does not send invitation emails automatically.
+Self-hosted control services return 404 for `/operator` by default. Set the Worker variable `OPERATOR_PAGE_ENABLED="true"` to enable the dashboard for listing slots, reserving invites and revoking access. It keeps the supplied operator secret in page memory only; use it only on your trusted control origin and close the page afterwards. Inviting returns a private instance URL to share manually; it does not send invitation emails automatically.
 
 The control `/admin` endpoint accepts operator operations including `register`, `invite`, `list`, `revoke`, `expire` and `renew`. Use the checked-in operator helper and inspect its usage; do not handcraft admin requests in a public browser. Example files contain placeholders, not an already provisioned service.
 
@@ -87,21 +85,17 @@ This workflow is source-level infrastructure, **not evidence that five live inst
 
 ### Operator console protection
 
-On `https://yourfeed-control.alanzhu.dev`, `/operator` and `/admin` are behind Cloudflare Access: browser access is limited to Alan's email, with a 1-hour session. The local CLI uses an Access service token through `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`; keep these credentials only in the operator's private directory outside Git and load them into the CLI environment. Set both variables together; their values must never be logged.
-
-`/health` and `/internal/*` (called by member Workers via service binding) are intentionally not covered by Access.
-
-To remove this protection, delete the Access application and service token in **Zero Trust → Access → Applications / Service credentials**, respectively. The HMAC admin signature remains in place either way.
+The operator CLI rejects the retired control origin. Alan will decide whether to retain its orphaned Access application. Self-hosted operators can protect their own `/operator` and `/admin` routes with Cloudflare Access. When Access requires a service token, supply both `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` in the local CLI environment. Keep `/health` and the member service-binding calls to `/internal/*` reachable. The control Worker requires an HMAC signature for every admin operation.
 
 ## Scheduled background refresh (hosted instances)
 
 Member Workers disable workers.dev and preview URLs; only the custom domain origin (`AUTH_BASE_URL`) serves; rollback by redeploying with `workers_dev: true` (or the previous version) — no data change.
 
-The hosted preparation helper configures each member Worker with one cron trigger (`*/15 * * * *`, every 15 minutes) and `BACKGROUND_SCHEDULE_CONFIGURED=true`. The cron only invokes the existing `scheduled` handler (`worker/index.ts` → `server/background.ts` `runBackground`): an admission check against the control service, bounded retention cleanup, and source sync (one source per tick) only if the member enabled background updates in **Settings → Storage** (default off; interval at least 6 hours). AI runs only if the member separately opted in with her own key; the cron does not enable it.
+The preparation helper emits an empty cron list and `BACKGROUND_SCHEDULE_CONFIGURED=false` by default. Set `"scheduleEnabled": true` in the member manifest to generate one cron trigger (`*/15 * * * *`, every 15 minutes) and `BACKGROUND_SCHEDULE_CONFIGURED=true`. The cron only invokes the existing `scheduled` handler (`worker/index.ts` → `server/background.ts` `runBackground`): an admission check against the control service, bounded retention cleanup, and source sync (one source per tick) only if the member enabled background updates in **Settings → Storage** (default off; interval at least 6 hours). AI runs only if the member separately opted in with her own key; the cron does not enable it.
 
-Workers Free allows five cron triggers per account. Production `yourfeed` currently has no cron; five member slots would use all five triggers, and adding a production cron would bring the total to six, exceeding Free. Use one cron per Worker and check the account plan and all account triggers before adding slot 5.
+Workers Free allows five cron triggers per account. The multi-tenant production Worker already uses one. Review account-wide usage before enabling a member timer.
 
-Rollback: remove the trigger (`wrangler triggers deploy` with empty crons or redeploy the previous version). This makes no data change.
+To pause a member timer, set `"scheduleEnabled": false` in the manifest and apply the empty cron list and `BACKGROUND_SCHEDULE_CONFIGURED=false` together during the approved configuration update. Preserve the member’s existing keys and DB binding.
 
 ## Full capacity, revocation and reassignment
 

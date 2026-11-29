@@ -1,7 +1,6 @@
 import base from './index';
 import type {Env} from '../server/db';
-import {fixtureOtp} from '../server/multi-accounts';
-import {handleAuth,resolveSession,consumeAuthRate} from '../server/auth';
+import {handleAuth,resolveSession} from '../server/auth';
 import {sessionForRequest} from '../server/session';
 export {TenantFeed} from './tenant';
 export interface MultiEnv extends MultiBindings {APP_ENCRYPTION_KEY?:string;[key:string]:unknown;}
@@ -29,14 +28,6 @@ export default {
   if(env.HOSTING_MODE!=='multi'||env.AUTH_MODE!=='standalone')return Response.json({error:'Multi hosting is not configured'},{status:503});
   const url=new URL(request.url),auth=authEnv(env);
   if(url.origin!==env.AUTH_BASE_URL)return Response.json({error:'Invalid origin'},{status:403});
-  if(url.pathname==='/api/auth/test-cron'){
-   const expected=fixtureOtp(auth,'cron@example.test');
-   if(!expected)return Response.json({error:'Not found'},{status:404});
-   if(request.method!=='POST'||request.headers.get('origin')!==url.origin||!await consumeAuthRate(auth,'test-cron',request.headers.get('cf-connecting-ip')||'unknown',5,3600))return Response.json({error:'Forbidden'},{status:403});
-   const session=await resolveSession(request,auth);
-   if(!session?.user.email?.endsWith('@example.test')||request.headers.get('x-test-fixture')!==expected)return Response.json({error:'Forbidden'},{status:403});
-   return Response.json(await runTenantCron(env),{headers:{'Cache-Control':'no-store'}});
-  }
   if(url.pathname.startsWith('/api/auth/'))return handleAuth(request,auth);
   if(url.pathname==='/api/session')return Response.json(await sessionForRequest(request,auth),{headers:{'Cache-Control':'no-store'}});
   if(url.pathname==='/api/health'){

@@ -17,9 +17,3 @@ export function fullResponse(email:string,request:Request){
  const language=localeFromTag(request.headers.get('accept-language'));
  return Response.json({code:'ACCOUNT_CAP_FULL',status:'full',error:signupMessages[language].full,mailto:signupMailto(email,language)},{status:403,headers:{'Cache-Control':'no-store'}});
 }
-/** Requires BOTH the exact preview deployment and a synthetic mailbox. Never sends mail. */
-export function fixtureOtp(env:Env,email:string):string|undefined {
- if(env.MULTI_DEPLOYMENT!=='preview'||env.AUTH_BASE_URL!=='https://yourfeed-app-preview.alan-xiaofei224.workers.dev')return;
- const otp=env.AUTH_TEST_FIXTURE_OTP;
- return typeof otp==='string'&&/^\d{6}$/.test(otp)&&/^[a-z0-9._+-]+@example\.test$/i.test(email)?otp:undefined;
-}

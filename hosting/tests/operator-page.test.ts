@@ -20,7 +20,7 @@ describe('hosting operator interface',()=>{
   elements.get('clear').onclick();expect(elements.get('secret').value).toBe('');expect(elements.get('email').value).toBe('');
  });
  it('never inserts tenant or operator values into the initial HTML',async()=>{
-  const response=operatorPage(),html=await response.text();expect(html).not.toContain('owner@example.com');expect(html).not.toContain('token_hash');
+  const response=operatorPage(),html=await response.text();expect(html).not.toContain('owner@example.com');expect(html).not.toContain('token_hash');expect(html).toContain('placeholder="yf-example-reader"');
   const nonce=html.match(/<script nonce="([^"]+)"/)![1];expect(response.headers.get('content-security-policy')).toContain(`'nonce-${nonce}'`);
  });
 });

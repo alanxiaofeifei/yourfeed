@@ -1,8 +1,9 @@
 {
-  "instanceId": "yf-member-001",
-  "workerName": "yourfeed-member-001",
-  "origin": "https://yourfeed-member-001.example.workers.dev",
+  "instanceId": "yf-example-reader",
+  "workerName": "example-reader",
+  "origin": "https://reader.example.test",
   "databaseId": "00000000-0000-0000-0000-000000000000",
-  "databaseName": "yourfeed-member-001",
-  "controlWorker": "yourfeed-control"
+  "databaseName": "example-reader",
+  "controlWorker": "example-control",
+  "scheduleEnabled": false
 }
