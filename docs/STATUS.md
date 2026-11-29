@@ -1,15 +1,23 @@
 # 当前项目状态
 
-## 当前状态（2026-11-29 UTC+7）
+## 2026-11-30（UTC+7）— 清理 PR #35 生产发布与 v0.4.1
 
-- 唯一生产 Worker 为 `yourfeed-app`，配置文件为 `wrangler.multi.jsonc`。[生产入口](https://yourfeed-app.alanzhu.dev/)
-- 旧 Worker `yourfeed`、`yourfeed-member-001`、`yourfeed-control`、`yourfeed-app-preview` 及各自的 D1 已停用并备份。最早可在 2026-12-13 删除，届时仍须 Alan 再次确认。
-- 孤立的 Cloudflare Access 应用「YourFeed hosting operator」保留或删除，待 Alan 决定。
-- 首次配置引导视频（Issue #27）按 Alan 2026-11-29 的指示暂停处理。
-- 最新发布标签仍为 `v0.3.0`，`package.json` 版本为 `0.4.1`。本次未发布新版本。
-- 本清理 PR 的工作分支为 `chore/post-retirement-cleanup-20261129`，基于已合并 PR #34 的 `73338bd`。待 Alan 审阅后再合并，尚未部署。已移除 PR #8 预览时期的旧目标和恢复说明。
-- 验证基线（本 PR 最终提交，Node 24.22.1）：typecheck 通过；`npm test` 72 个文件 / 1033 项通过；standalone 与 `wrangler.multi.jsonc` 构建通过；CI 定义的 `node --check` 通过。状态：已推送待开 PR，未合并，未部署。
-- 恢复工作时，在该分支用 Node.js ≥22.13 执行 `npm ci`，再运行 `npm run typecheck`、`npm test`、`npm run build` 和 `YOURFEED_WRANGLER_CONFIG=wrangler.multi.jsonc npm run build`。部署须另获 Alan 批准，并按[部署文档](deployment.md)操作。
+- Alan 于 2026-11-29 23:59（UTC+7）批准合并清理 PR、仅部署生产 Worker `yourfeed-app` 并打标签发布新版。退役 Worker、D1 和孤立的 Access 应用保留，待 2026-12-13 起由 Alan 确认。[PR #35](https://github.com/alanxiaofeifei/yourfeed/pull/35)
+- PR #35（`chore: post-retirement cleanup of preview config and legacy hosting defaults (#35)`）于 2026-11-30 00:01:17（UTC+7，即 2026-11-29 17:01:17Z）以 squash 方式合并，提交为 `c9a57ca8a07ea136b1824fdcce8b9ef5cee5330f`。该 PR 已通过 typecheck、72 个文件的 1033 项测试、两种配置的构建及 GitHub verify 检查。
+- 部署前确认生产 `AUTH_DB` 无待执行的 D1 迁移（`No migrations to apply`），并已将该库（`yourfeed-app`，ID `a7cd3a0c-e4b9-4513-a1dc-e7f3d0c5dfb0`）导出到仓库外私有备份。
+- 使用 `YOURFEED_WRANGLER_CONFIG=wrangler.multi.jsonc npm run build` 构建。产物已核对：Worker 为 `yourfeed-app`，路由为 `yourfeed-app.alanzhu.dev`，`AUTH_DB` 绑定 `yourfeed-app`，`workers_dev` 为 `false`，无 `MULTI_DEPLOYMENT`。随后用 `npx wrangler deploy --config dist/server/wrangler.json` 仅部署该 Worker。
+- 生产版本 **`38b7ceee-b7de-4753-ba10-e6e40cc665ef`** 创建于 2026-11-30 00:03:25（UTC+7，原始时间 `2026-11-29T17:03:24.910Z`）。回滚至上一生产版本的命令为 `npx wrangler rollback bbe14e86-f3de-434f-ba21-7b5d8882316f --name yourfeed-app --config wrangler.multi.jsonc`。代码回滚不会撤销 D1 或租户 DO 的数据变更。
+- 发布后只读核对了四个退役 Worker，版本均未变化：`yourfeed` 为 `e92c4384-e2bd-44d4-b748-f3c90b84a599`，`yourfeed-member-001` 为 `17e8a935-61e8-4639-94db-6c13c72a57d2`，`yourfeed-control` 为 `6b17ee8e-375a-4907-8489-ab58776cb852`，`yourfeed-app-preview` 为 `1706e425-44d1-46f1-b7b6-4b5d9875e721`。
+- 生产匿名检查中，`/` 返回 302，`Location` 为 `/login`。`/login` 返回 200，HTML 标题为 `Sign in · YourFeed`，页面 HTML 不含 `google`。`/api/health` 返回 200 和 `{"ok":true,"schemaReady":true,"name":"YourFeed","hostingMode":"multi"}`。`/api/sources` 返回 401 和 `{"error":"Sign in required"}`。全程未输入邮箱、未发送验证码、未注册账号。
+- 附注标签 `v0.4.1` 指向上述合并提交，GitHub Release 已发布。[YourFeed v0.4.1 · Open signup service and post-retirement cleanup](https://github.com/alanxiaofeifei/yourfeed/releases/tag/v0.4.1)
+- 首次配置引导视频继续暂停，Google 登录仍暂缓。不要使用真实邮箱测试生产注册。[Issue #27](https://github.com/alanxiaofeifei/yourfeed/issues/27)
+
+## 当前状态（2026-11-30 UTC+7）
+
+- 唯一生产 Worker 为 `yourfeed-app`，使用 `wrangler.multi.jsonc`，运行版本 `38b7ceee-b7de-4753-ba10-e6e40cc665ef`，已包含 PR #35 的清理改动。[生产入口](https://yourfeed-app.alanzhu.dev/)
+- 最新发布标签 `v0.4.1` 与 `package.json` 版本 `0.4.1` 一致。本次文档 PR 合并后，主分支的 STATUS 将收录此次生产发布记录。
+- 四个退役 Worker 及各自的 D1 已停用并备份，最早可于 2026-12-13 经 Alan 再次确认后删除。孤立的 Cloudflare Access 应用「YourFeed hosting operator」仍待 Alan 决定。
+- 首次配置引导视频（Issue #27）继续暂停。Google 登录仍暂缓。
 
 以下按日期排列的章节为历史记录，当前状态以本节为准。
 
