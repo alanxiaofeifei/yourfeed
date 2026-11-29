@@ -8,7 +8,10 @@
 - 首次配置引导视频（Issue #27）按 Alan 2026-11-29 的指示暂停处理。
 - 最新发布标签仍为 `v0.3.0`，`package.json` 版本为 `0.4.1`。本次未发布新版本。
 - 本清理 PR 的工作分支为 `chore/post-retirement-cleanup-20261129`，基于已合并 PR #34 的 `73338bd`。待 Alan 审阅后再合并，尚未部署。已移除 PR #8 预览时期的旧目标和恢复说明。
+- 验证基线（本 PR 最终提交，Node 24.22.1）：typecheck 通过；`npm test` 72 个文件 / 1033 项通过；standalone 与 `wrangler.multi.jsonc` 构建通过；CI 定义的 `node --check` 通过。状态：已推送待开 PR，未合并，未部署。
 - 恢复工作时，在该分支用 Node.js ≥22.13 执行 `npm ci`，再运行 `npm run typecheck`、`npm test`、`npm run build` 和 `YOURFEED_WRANGLER_CONFIG=wrangler.multi.jsonc npm run build`。部署须另获 Alan 批准，并按[部署文档](deployment.md)操作。
+
+以下按日期排列的章节为历史记录，当前状态以本节为准。
 
 ## 2026-11-29（UTC+7）— 旧实例下线（第一阶段）
 
@@ -40,7 +43,7 @@
 - 架构与行为：原子名额触发器 / 批准名单 / 发 OTP 前检查 / 四语申请 mailto；已有用户满员仍可登录。每业务 API 一次对应 DO RPC，HKDF 租户加密及业务环境凭据白名单。轮转每 tick 一人、最多两项账号删除（先拒绝访问、忙碌 DO 延后清除）；沿用托管来源/导入/存储/90 天保留限制。管理与 Google 后续操作见 [hosting](hosting.md)。
 - 生产匿名 smoke 全通过：`/login` 200、`/` → `/login`、业务 API 401、邮箱开启/Google 关闭、合成邮箱名额预检查 `open`（不生成或发送 OTP）、fixture cron 404；真实 Chromium 登录表单可用且无 Google 按钮。未发真实邮件、未创建生产账户，核对 auth_user **0**。不宣称真实邮件投递、真实用户登录或 Google OAuth 已验收。
 - 本地 Node **24.22.1** / npm **11.21.1**、原 package-lock：`npm ci`、typecheck、全量单元 **1013/1013（71 files）**、普通与 multi 构建、dry-run、生产构建 E2E **115 passed / 29 既有可选 skipped**、`git diff --check` 通过。新增 12 例真实 workerd 测试含适配层/原子 batch/FTS/JSON、并发名额、mailto、双租户与跨租户解密拒绝、无管理员 Key 回退、fixture 默认关闭、轮转/删除。CI 已同时构建两个入口。
-- **预览保留供审阅**：https://yourfeed-app-preview.alan-xiaofei224.workers.dev ，版本 **dd614e81-2e4d-4fc5-91dd-f92d940fa690**；独立 D1 **76632946-58cf-48a6-ba6c-249252530259**，`MAX_ACCOUNTS=2`，无定时 cron，合成 a/b + 批准 c。线上竞态只允许两个成功；A/B 来源及假 Key 隔离，C 满员时零 OTP、新批准后可入、A 满员仍可登录；真实 guarded cron 和删除/旧 cookie 拒绝通过。fixture 仅精确预览 origin + 标记 + `@example.test` 生效，预览拒发真实邮箱。
+- **预览保留供审阅**：https://yourfeed-app-preview.alan-xiaofei224.workers.dev ，版本 **dd614e81-2e4d-4fc5-91dd-f92d940fa690**；独立 D1 **76632946-58cf-48a6-ba6c-249252530259**，`MAX_ACCOUNTS=2`，无定时 cron，合成 a/b + 批准 c。线上竞态只允许两个成功；A/B 来源及假 Key 隔离，C 满员时零 OTP、新批准后可入、A 满员仍可登录；真实 guarded cron 和删除/旧 cookie 拒绝通过。fixture 仅精确预览 origin + 标记 + `@example.test` 生效，预览拒发真实邮箱。（该入口已于 2026-11-29 下线，见顶部当前状态）
 - 8 张最终桌面/390px、明暗截图：仓库外 `/workspace/yf-open-20261121/shots/`，空库使用重新注册的 C 并等待零加载占位。证据与完整阶段/提交/CI/版本/回滚记录：同目录上级 `DONE.md`、`preview-checks.json`、`production-smoke.json`，无真实凭证。凭据及浏览器状态只在受保护的 private 目录，不入仓库。
 - 前后只读核对：`yourfeed` **e92c4384-e2bd-44d4-b748-f3c90b84a599**、member-001 **17e8a935-61e8-4639-94db-6c13c72a57d2** 均未变；没有修改任何既有 Worker、D1、secrets、routes 或 cron。两个新 D1 后账号共 8 库；cron 共 2/5。使用支持 Free 的 SQLite DO，没有购买或启用付费功能；共享平台与 Resend 额度仍须持续观察，不承诺负载容量或 SLA。
 - 首次上线没有上一版完整可用生产版本。紧急关闭回滚：`npx wrangler rollback 42e434f9-d258-4848-aa19-525d723f6cc8 --name yourfeed-app --config wrangler.multi.jsonc`，退到无登录密钥的闭锁 bootstrap；不会撤销迁移、恢复 DB 或删除用户内容。日后正常发布须保存当时有效版本和恢复材料。
@@ -235,5 +238,5 @@
 - 行为：cron 只调用已有的 `scheduled` → `runBackground`：控制服务准入检查、有限的缓存清理；只有成员在「设置 → 存储与归档」打开后台更新（默认关闭，间隔 ≥6 小时）才抓取来源（每次 1 个），AI 另需本人开启并使用本人 Key。
 - 验证：`/login` 200、`/` 302 → `/login`；GraphQL 分析显示 2026-11-14 23:00 +08:00 起每 15 分钟 1 次调用、status success、1 个子请求（控制服务准入）。`wrangler tail` 在本机多次断开，Workers Observability 查询无 API 权限，未取得逐条 cron 日志。
 - 生产 `yourfeed` 目前没有任何 cron（任务假设"复用生产 cron"不成立）；如需生产也定时更新，需单独批准。Workers Free 每账号最多 5 个 cron，生产 + 5 个名额会超出。
-- /operator Cloudflare Access：**未完成，阻塞**。当前 API token 创建 Access 应用返回 `1010 auth.forbidden`（organizations / groups 读取也返回 Authentication error）。需要 Alan 给 token 增加账户权限 `Access: Apps and Policies — Edit`（若同时保护 `/admin` 供本机脚本调用，还需 `Access: Service Tokens — Edit`），或在 Zero Trust 控制台手动创建。建议配置：Self-hosted 应用 `yourfeed-control.alanzhu.dev/operator`，Allow 仅 `alan.xiaofei224@gmail.com`，会话 1h；不要覆盖 `/internal/*`（成员实例调用）和 `/health`。`/operator` 目前仍公开返回页面，但 `/admin` 操作需 HMAC 签名 + nonce。
+- /operator Cloudflare Access：**未完成，阻塞**。当前 API token 创建 Access 应用返回 `1010 auth.forbidden`（organizations / groups 读取也返回 Authentication error）。需要 Alan 给 token 增加账户权限 `Access: Apps and Policies — Edit`（若同时保护 `/admin` 供本机脚本调用，还需 `Access: Service Tokens — Edit`），或在 Zero Trust 控制台手动创建。建议配置：Self-hosted 应用 `yourfeed-control.alanzhu.dev/operator`，Allow 仅 `alan.xiaofei224@gmail.com`，会话 1h；不要覆盖 `/internal/*`（成员实例调用）和 `/health`。`/operator` 目前仍公开返回页面，但 `/admin` 操作需 HMAC 签名 + nonce。（该入口已于 2026-11-29 下线，见顶部当前状态）
 - 下一步：Alan 补权限后按上面配置创建 Access 应用并验证匿名 `/operator` 302 到 `alaninsights.cloudflareaccess.com`，成员实例路径不受影响。

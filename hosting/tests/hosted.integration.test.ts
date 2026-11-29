@@ -40,8 +40,8 @@ afterAll(async()=>{vi.stubGlobal('fetch',originalFetch);await mf?.dispose();});
 describe('isolated invited hosting control',()=>{
  it('serves the operator page only when explicitly enabled',async()=>{
   const request=new Request('https://control.example/operator');
-  for(const env of [control,{...control,OPERATOR_PAGE_ENABLED:'false'}]){
-   const response=await controlWorker.fetch(request,env);
+  for(const flag of [undefined,'false','1','TRUE']){
+   const response=await controlWorker.fetch(request,{...control,OPERATOR_PAGE_ENABLED:flag});
    expect(response.status).toBe(404);
    expect(await response.json()).toEqual({error:'Not found'});
   }

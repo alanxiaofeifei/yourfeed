@@ -4,6 +4,8 @@
   "main": "worker.ts",
   "compatibility_date": "2026-11-11",
   "workers_dev": false,
+  // For operator CLI access, uncomment this route and replace the placeholder with your own domain.
+  // "routes": [{ "pattern": "control.example.test", "custom_domain": true }],
   "vars": {
     "MAX_TENANTS": "5",
     "OPERATOR_PAGE_ENABLED": "false"
