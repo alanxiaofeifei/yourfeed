@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { tourSummary } from '../app/components/onboarding/optimistic';
+import { freeAiMessages } from '../shared/free-ai-messages';
 import { TOUR_STEP_IDS } from '../shared/onboarding';
 import {
   ONBOARDING_MESSAGES, TOUR_LOCALES, OFFICIAL_ONBOARDING_HOSTS,
@@ -39,6 +41,60 @@ describe('typed onboarding copy', () => {
           || !english.replace(/\{[a-zA-Z]+\}|[\s:：/—-]/g, '');
         if (!neutral) expect(text, `${locale}${path}`).not.toBe(english);
       }
+    });
+  }
+
+  const expectations = {
+    zh: {
+      privacy: ['第三方 AI 服务', '请勿提交敏感资料'],
+      recap: ['点击「AI 速览」才', '最多 3 条「今日必看」', '读缓存不占每天 10 次', '尝试免费生成才计次', '失败也可能占用', '自有密钥使用你自己的预算'],
+      welcome: ['每个账号独立保存', 'RSS 阅读，不必配置任何 API Key', '不会自动翻译'],
+      help: ['新手引导', '先添加 RSS 来源', 'AI 和 YouTube 都是可选项'],
+    },
+    'zh-TW': {
+      privacy: ['第三方 AI 服務', '請勿提交敏感資料'],
+      recap: ['點選「AI 速覽」才', '最多 3 則「今日必看」', '讀取快取不占每天 10 次', '嘗試免費產生摘要才計次', '失敗也可能占用', '自己的金鑰則計入自己的預算'],
+      welcome: ['每個帳號獨立儲存', 'RSS 閱讀，不必設定任何 API 金鑰', '不會自動翻譯'],
+      help: ['新手引導', '先新增 RSS 來源', 'AI 和 YouTube 都是選用功能'],
+    },
+    en: {
+      privacy: ['third-party AI services', 'do not submit sensitive data'],
+      recap: ['AI recap', 'up to 3 Daily picks only when you click', 'cached recap uses none of your 10 daily free attempts', 'each free generation attempt uses one', 'a failed attempt can count', 'your own key uses your own budget'],
+      welcome: ['Each account stores', 'sessions separately', 'RSS without an API key', 'titles in their original language'],
+      help: ['Getting started', 'Add an RSS source', 'AI and YouTube are optional'],
+    },
+    vi: {
+      privacy: ['dịch vụ AI của bên thứ ba', 'đừng gửi dữ liệu nhạy cảm'],
+      recap: ['Chỉ khi bạn nhấn “Tóm tắt AI”', 'tối đa 3 mục “Đáng xem hôm nay”', 'đọc bản đã lưu không tốn lượt', 'thử tạo miễn phí được tính vào 10 lượt mỗi ngày', 'có thể tốn lượt dù thất bại', 'khóa riêng dùng ngân sách của bạn'],
+      welcome: ['Mỗi tài khoản lưu riêng', 'đọc RSS mà không cần khóa API', 'không tự dịch tiêu đề'],
+      help: ['Hướng dẫn bắt đầu', 'Thêm nguồn RSS', 'AI và YouTube đều là tính năng tùy chọn'],
+    },
+  };
+
+  for (const locale of TOUR_LOCALES) {
+    const { steps, help } = ONBOARDING_MESSAGES[locale];
+    const expected = expectations[locale];
+
+    it(`${locale}: discloses third-party requests and sensitive data in the collapsed AI step`, () => {
+      const summary = tourSummary(steps['ai.purpose'].body);
+      for (const phrase of expected.privacy) expect(summary).toContain(phrase);
+    });
+
+    it(`${locale}: explains recap limits and separates cached reads, free attempts and own-key costs`, () => {
+      for (const phrase of expected.recap) expect(steps.finish.body).toContain(phrase);
+    });
+
+    it(`${locale}: introduces account storage and keyless RSS, with optional AI and YouTube in the menu`, () => {
+      for (const phrase of expected.welcome) expect(steps['welcome.language'].body).toContain(phrase);
+      const [title, ...summary] = expected.help;
+      expect(help.title).toBe(title);
+      for (const phrase of summary) expect(tourSummary(help.summary)).toContain(phrase);
+    });
+
+    it(`${locale}: keeps the free channel vendor-neutral and identifies third-party services in settings`, () => {
+      const messages = freeAiMessages[locale];
+      for (const message of Object.values(messages)) expect(message).not.toMatch(/OVHcloud|Pollinations|Groq/i);
+      expect(messages.notice).toContain(expected.privacy[0]);
     });
   }
 
