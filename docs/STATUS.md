@@ -1,5 +1,16 @@
 # 当前项目状态
 
+## 2026-11-29（UTC+7）— 首次使用引导文案与空库按钮（yourfeed-app）
+
+- Alan 于 17:54（UTC+7）批准合并 [PR #32](https://github.com/alanxiaofeifei/yourfeed/pull/32)，并仅部署到生产站 [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)。**未部署** `yourfeed` 与 `yourfeed-member-001`。
+- Squash 合并：`069f720cd967cf7cdc25ab3adbb53a9c95adc718`（功能提交 `4abeb79`）。范围仅为批准的默认项：四语引导/免费通道文案（I1–I5）与零来源首页主按钮「添加来源」（I6）。无新步骤、未提升 tour version；不做 yourfeed-app 自动邀请，不加运营者 Groq。
+- 生产 Worker `yourfeed-app` 版本 **`bbe14e86-f3de-434f-ba21-7b5d8882316f`**（17:58 UTC+7）。代码回滚：`npx wrangler rollback 3c6e5835-9405-45ca-9d4f-5bcdfb623666 --name yourfeed-app --config wrangler.multi.jsonc`（不会撤销 D1 或租户 DO 数据）。本改动无新数据库迁移。
+- 部署前已将生产 `AUTH_DB`（D1 `yourfeed-app`）导出到仓库外私有备份；租户阅读库在 SQLite Durable Object 中，不包含在该 D1 导出内。备份路径不写入本仓库。
+- 发布后核对：`yourfeed` 仍为 `e92c4384-e2bd-44d4-b748-f3c90b84a599`，`yourfeed-member-001` 仍为 `17e8a935-61e8-4639-94db-6c13c72a57d2`，预览 `yourfeed-app-preview` 仍为 `1706e425-44d1-46f1-b7b6-4b5d9875e721`。
+- 生产匿名检查：`/login` 200，登录表单可见且无 Google 按钮（未输入邮箱、未发送验证码、未注册）；`/` → `/login`；`/api/health` 为 `{ok:true,schemaReady:true,hostingMode:multi}`；`/api/sources` 401。无法匿名打开引导层，已在生产下发的页面脚本中确认四语新文案（含「免费公开通道 / Free public channel」与「添加来源 / Add source」及第三方 AI 披露），用户可见标签中无 OVHcloud / Pollinations。
+- 仍待制作首次使用配置引导视频。[Issue #27](https://github.com/alanxiaofeifei/yourfeed/issues/27)。Google 登录仍暂缓。不要用真实邮箱在生产站做注册测试。
+
+
 ## 2026-11-22（UTC+7）— 开放注册检查点
 
 - 邮箱开放注册已上线。生产站为 [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)，Worker `yourfeed-app` 版本 `3c6e5835-9405-45ca-9d4f-5bcdfb623666`，`MAX_ACCOUNTS=10`。[功能 PR #29](https://github.com/alanxiaofeifei/yourfeed/pull/29)（squash `74be44f`） · [文档 PR #30](https://github.com/alanxiaofeifei/yourfeed/pull/30)（`0c33951`）
