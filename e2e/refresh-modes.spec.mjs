@@ -29,6 +29,33 @@ for(const language of ['zh','en','zh-TW','vi'])test(`refresh F modes and AI remi
  await page.reload();await storage(page);await expect(page.locator('#refresh-mode')).toHaveValue('scheduled');await expect(page.locator('#refresh-interval')).toHaveValue('1');await expect(page.locator('.refresh-settings input[type=checkbox]')).toBeChecked();expect(f.errors).toEqual([]);
 });
 
+test('empty feed with only a disabled source opens Sources without refreshing', async ({page}) => {
+ const syncs = [];
+ await fixture(page);
+ await page.route('**/api/sources', route => route.fulfill({json: {sources: [
+  {id: 'disabled', name: 'Disabled RSS', platform: 'rss', locator: 'https://example.test/rss', topics: [], enabled: false},
+ ]}}));
+ await page.route('**/api/sync', route => {
+  syncs.push(route.request().postDataJSON());
+  return route.fulfill({json: {processed: 0, pending: 0, results: []}});
+ });
+ await page.reload();
+ const card = page.locator('.empty-state');
+ await expect(card.getByRole('button')).toHaveCount(1);
+ await card.getByRole('button', {name: 'Add source', exact: true}).click();
+ await expect(page.getByRole('heading', {name: 'Choose where your good content comes from.'})).toBeVisible();
+ await expect(page.getByText('Disabled RSS', {exact: true})).toBeVisible();
+ expect(syncs).toHaveLength(0);
+});
+
+test('empty feed with an enabled source still refreshes the library', async ({page}) => {
+ const f = await setup(page, {mode: 'manual'});
+ await expect(page.locator('[data-tour=sources-nav] .nav-count')).toHaveText('1');
+ await page.locator('.empty-state').getByRole('button', {name: 'Refresh my library', exact: true}).click();
+ await expect.poll(() => f.syncs.length).toBe(1);
+ expect(f.syncs[0].force).toBe(true);
+});
+
 test('refresh F manual waits for delayed policy, never auto-syncs on open, and allows the update button',async({page})=>{
  const f=await setup(page,{mode:'manual',age:48,delay:400});
  await storage(page);await expect(page.locator('#refresh-mode')).toHaveValue('manual');// Return home after the policy has settled.

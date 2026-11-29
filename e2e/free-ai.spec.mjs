@@ -3,7 +3,7 @@ import {mkdir} from 'node:fs/promises';
 import {fixture} from './fixture.mjs';
 import {preferenceFixture,openPreferences} from './preference-fixture.mjs';
 
-const labels={zh:{label:'免费公开通道（OVHcloud / Pollinations）',restore:'恢复默认',notice:'可能较慢、限流或失败'},en:{label:'Free public channel (OVHcloud / Pollinations)',restore:'Restore default',notice:'slow, rate limited or fail'},'zh-TW':{label:'免費公開通道（OVHcloud / Pollinations）',restore:'恢復預設',notice:'可能較慢、限流或失敗'},vi:{label:'Kênh công khai miễn phí (OVHcloud / Pollinations)',restore:'Khôi phục mặc định',notice:'có thể chậm, bị giới hạn hoặc lỗi'}};
+const labels={zh:{label:'免费公开通道',restore:'恢复默认',notice:'可能较慢、限流或失败'},en:{label:'Free public channel',restore:'Restore default',notice:'slow, rate limited or fail'},'zh-TW':{label:'免費公開通道',restore:'恢復預設',notice:'可能較慢、限流或失敗'},vi:{label:'Kênh công khai miễn phí',restore:'Khôi phục mặc định',notice:'có thể chậm, bị giới hạn hoặc lỗi'}};
 async function settingsFixture(page,{language='zh',own=false}={}){
  const f=await fixture(page,{language});let usingFreeAi=!own;const writes=[];
  const config=()=>({provider:'openai',model:'gpt-6.1-sol',enabled:false,monthlyBudget:20,dailyLimit:20,configured:own,keyLast4:own?'DEMO':undefined,freeAiAvailable:true,usingFreeAi,providers:own?[{provider:'openai',configured:true,keyLast4:'DEMO'}]:[]});
@@ -11,7 +11,7 @@ async function settingsFixture(page,{language='zh',own=false}={}){
  await page.reload();if(await page.locator('.mobile-menu').isVisible())await page.locator('.mobile-menu').click();await page.locator('.primary-nav button').last().click();await page.locator('.settings-tabs button').nth(1).click();await expect(page.locator('.free-ai-channel')).toBeVisible();return {...f,writes};
 }
 for(const language of ['zh','en','zh-TW','vi'])test(`free AI settings ${language}: restore preserves saved keys, masks the channel and own settings remain editable`,async({page})=>{
- await page.setViewportSize({width:language==='vi'?390:1280,height:844});const f=await settingsFixture(page,{language,own:true});const channel=page.locator('.free-ai-channel');await expect(channel).toContainText(labels[language].notice);
+ await page.setViewportSize({width:language==='vi'?390:1280,height:844});const f=await settingsFixture(page,{language,own:true});const channel=page.getByRole('region',{name:labels[language].label,exact:true});await expect(channel).toContainText(labels[language].notice);
  await channel.getByRole('button',{name:labels[language].restore,exact:true}).click();await expect(channel.locator('input')).toBeDisabled();await expect(channel.locator('input')).toHaveAttribute('type','password');await expect(channel.locator('input')).toHaveValue('••••••••');expect(f.writes).toEqual([{restoreDefaultAi:true}]);await expect(page.locator('label[for=ai-key]')).toContainText('DEMO');
  const contents=await page.content();expect(contents).not.toMatch(/kepler\.ai|text\.pollinations\.ai/);
  await page.locator('#ai-model').fill('gpt-6-luna');await page.locator('.ai-save-button').click();await expect(page.locator('.free-ai-channel input')).toHaveCount(0);expect(f.writes[1]).toMatchObject({aiChannel:'own',model:'gpt-6-luna'});expect(f.writes[1].clearKey).toBeUndefined();expect(f.errors).toEqual([]);
