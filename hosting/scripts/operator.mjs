@@ -7,6 +7,7 @@ const args=process.argv.slice(2),dryRun=args.includes('--dry-run'),values=args.f
 try{
  if(values.length!==2)throw new Error('Usage: operator.mjs CONTROL_HTTPS_ORIGIN REQUEST_JSON_FILE [--dry-run]');
  const base=new URL(values[0]);if(base.protocol!=='https:'||base.pathname!=='/'||base.search||base.hash||base.username||base.password)throw new Error('An exact HTTPS control origin is required');
+ if(base.hostname.replace(/\.$/,'')==='yourfeed-control.alanzhu.dev')throw new Error('This control origin is retired');
  const raw=readFileSync(values[1],'utf8');if(Buffer.byteLength(raw)>8192)throw new Error('Operator request too large');
  const data=JSON.parse(raw);if(!['register','invite','list','revoke','expire','renew'].includes(data.operation))throw new Error('Invalid operator operation');
  if(dryRun){console.log(JSON.stringify({dryRun:true,origin:base.origin,operation:data.operation,network:false,payloadPrinted:false}));}

@@ -6,7 +6,7 @@ import { drizzle } from 'drizzle-orm/d1';
 import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
 import type { Env } from './db';
 import { HttpError } from './security';
-import {isMulti,syncAccountCap,signupOpen,fullResponse,fixtureOtp} from './multi-accounts';
+import {isMulti,syncAccountCap,signupOpen,fullResponse} from './multi-accounts';
 import {tenantSession} from './tenant-session';
 import { hostedEnvironment, activateHostedIdentity, isHosted } from './hosted';
 
@@ -104,7 +104,7 @@ export function createOwnerAuth(env:Env,onMailFailure?:(failure:MailFailure)=>vo
   }},
   databaseHooks:{user:{create:{before:async user=>{if(!ownerIdentityAllowed(env,user))return false;return {data:user};}}},session:{create:{before:async session=>{const user=await env.DB.prepare('SELECT email,email_verified FROM auth_user WHERE id=?').bind(session.userId).first<{email:string;email_verified:number}>();if(!user||!ownerIdentityAllowed(env,{email:user.email,emailVerified:!!user.email_verified}))return false;await activateHostedIdentity(env,user.email);return {data:session};}}}},
   verification:{storeInDatabase:true,storeIdentifier:{hash:identifier=>authHmac(env,'verification:'+identifier)}},
-  plugins:[emailOTP({generateOTP:({email})=>fixtureOtp(env,email),otpLength:6,expiresIn:300,allowedAttempts:5,resendStrategy:'rotate',storeOTP:{hash:otp=>authHmac(env,'otp:'+otp)},sendVerificationOTP:async({email,otp,type},ctx)=>{if(type!=='sign-in'||(!isMulti(env)&&normalizeOwnerEmail(email)!==config.owner))throw new HttpError(403,'此登录方式不可用。');try{if(fixtureOtp(env,email))return;await sendMail(env,email,otp,ctx?.request?.headers.get('accept-language')?.toLowerCase().startsWith('zh')?'zh':'en');}catch(error){const failure=error instanceof MailFailure?error:new MailFailure('sending_unavailable','验证码发送暂时不可用，请稍后重试。');onMailFailure?.(failure);/* Better Auth deliberately swallows send-hook errors. Remove only this unsent code and propagate through the request-scoped observer. */await env.DB.prepare('DELETE FROM auth_verification WHERE identifier=? AND value=?').bind(await authHmac(env,'verification:sign-in-otp-'+normalizeOwnerEmail(email)),(await authHmac(env,'otp:'+otp))+':0').run();throw failure;}}})],
+  plugins:[emailOTP({otpLength:6,expiresIn:300,allowedAttempts:5,resendStrategy:'rotate',storeOTP:{hash:otp=>authHmac(env,'otp:'+otp)},sendVerificationOTP:async({email,otp,type},ctx)=>{if(type!=='sign-in'||(!isMulti(env)&&normalizeOwnerEmail(email)!==config.owner))throw new HttpError(403,'此登录方式不可用。');try{await sendMail(env,email,otp,ctx?.request?.headers.get('accept-language')?.toLowerCase().startsWith('zh')?'zh':'en');}catch(error){const failure=error instanceof MailFailure?error:new MailFailure('sending_unavailable','验证码发送暂时不可用，请稍后重试。');onMailFailure?.(failure);/* Better Auth deliberately swallows send-hook errors. Remove only this unsent code and propagate through the request-scoped observer. */await env.DB.prepare('DELETE FROM auth_verification WHERE identifier=? AND value=?').bind(await authHmac(env,'verification:sign-in-otp-'+normalizeOwnerEmail(email)),(await authHmac(env,'otp:'+otp))+':0').run();throw failure;}}})],
  });
 }
 export interface AuthSession {user:{id:string;email?:string;name?:string};session:{id:string;createdAt:Date;expiresAt:Date};}
@@ -165,7 +165,6 @@ export async function handleAuth(request:Request,env:Env):Promise<Response>{
   if(relative==='/email-otp/send-verification-otp'){
    if(!authCapabilities(env).emailOtp)throw new HttpError(503,'邮箱验证码尚未配置，可使用已启用的其他登录方式。');
    if(typeof body.email!=='string'||!/^\S+@[^@\s]+\.[^@\s]+$/.test(body.email)||body.email.length>254||body.type!=='sign-in')throw new HttpError(400,'请输入有效邮箱并请求登录验证码。');
-   if(isMulti(env)&&env.MULTI_DEPLOYMENT==='preview'&&!fixtureOtp(env,normalizeOwnerEmail(body.email)))throw new HttpError(403,'Preview accepts synthetic @example.test addresses only.');
    if(!await consumeAuthRate(env,'send-ip',ip(request),10,3600))throw new HttpError(429,'请求过于频繁，请稍后再试。');
    if(!await consumeAuthRate(env,'send-email',normalizeOwnerEmail(body.email),1,60))throw new HttpError(429,'请等待 60 秒后再获取验证码。');
    if(isMulti(env)){if(!await signupOpen(env,normalizeOwnerEmail(body.email)))return fullResponse(body.email,request);}else if(normalizeOwnerEmail(body.email)!==config.owner)return json({success:true});

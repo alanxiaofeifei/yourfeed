@@ -1,16 +1,17 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "yourfeed-control",
+  "name": "example-control",
   "main": "worker.ts",
   "compatibility_date": "2026-11-11",
-  "workers_dev": true,
+  "workers_dev": false,
   "vars": {
-    "MAX_TENANTS": "5"
+    "MAX_TENANTS": "5",
+    "OPERATOR_PAGE_ENABLED": "false"
   },
   "d1_databases": [
     {
       "binding": "CONTROL_DB",
-      "database_name": "yourfeed-control",
+      "database_name": "example-control",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }

@@ -42,8 +42,7 @@
     "MAX_ACCOUNTS": "10",
     "AUTH_BASE_URL": "https://yourfeed-app.alanzhu.dev",
     "AUTH_EMAIL_FROM": "YourFeed <login@mail.alanzhu.dev>",
-    "BACKGROUND_SCHEDULE_CONFIGURED": "true",
-    "MULTI_DEPLOYMENT": "production"
+    "BACKGROUND_SCHEDULE_CONFIGURED": "true"
   },
   "triggers": {
     "crons": [

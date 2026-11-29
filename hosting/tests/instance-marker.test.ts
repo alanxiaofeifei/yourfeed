@@ -4,7 +4,7 @@ import type {D1Database} from '@cloudflare/workers-types';
 // @ts-expect-error Standalone offline operator script deliberately has no application dependency.
 import {prepareInstance} from '../scripts/prepare-instance.mjs';
 const tables=['content','sources','settings','feedback','reservations','analysis_cache','content_sources','content_aliases','content_search','auth_user','auth_session','auth_account','auth_verification','auth_rate'];
-const manifest={instanceId:'yf-marker-test',workerName:'yf-marker-test',databaseName:'yf-marker-test',databaseId:'11111111-1111-4111-8111-111111111111',origin:'https://marker.example',controlWorker:'yourfeed-control'};
+const manifest={instanceId:'yf-marker-test',workerName:'yf-marker-test',databaseName:'yf-marker-test',databaseId:'11111111-1111-4111-8111-111111111111',origin:'https://marker.example',controlWorker:'example-control'};
 let mf:Miniflare,db:D1Database;
 beforeAll(async()=>{
  mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("fixture")}}',d1Databases:{DB:'instance-marker-test'},compatibilityDate:'2026-05-15'});db=await mf.getD1Database('DB') as unknown as D1Database;

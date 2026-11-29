@@ -38,6 +38,17 @@ beforeEach(async()=>{
 afterAll(async()=>{vi.stubGlobal('fetch',originalFetch);await mf?.dispose();});
 
 describe('isolated invited hosting control',()=>{
+ it('serves the operator page only when explicitly enabled',async()=>{
+  const request=new Request('https://control.example/operator');
+  for(const env of [control,{...control,OPERATOR_PAGE_ENABLED:'false'}]){
+   const response=await controlWorker.fetch(request,env);
+   expect(response.status).toBe(404);
+   expect(await response.json()).toEqual({error:'Not found'});
+  }
+  const enabled=await controlWorker.fetch(request,{...control,OPERATOR_PAGE_ENABLED:'true'});
+  expect(enabled.status).toBe(200);
+  expect(enabled.headers.get('content-type')).toContain('text/html');
+ });
  it('requires signed operator authorization and consumes each nonce once',async()=>{
   expect((await controlWorker.fetch(new Request('https://control.example/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"operation":"list"}'}),control)).status).toBe(401);
   const request=await op(registration());expect((await controlWorker.fetch(request.clone() as Request,control)).status).toBe(201);expect((await controlWorker.fetch(request.clone() as Request,control)).status).toBe(409);

@@ -13,12 +13,14 @@ export function validateManifest(input){
  if(!input.instanceId.startsWith('yf-'))throw new Error('instanceId must start with yf-');
  if(typeof input.databaseId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(input.databaseId)||/^0+-0+-0+-0+-0+$/.test(input.databaseId))throw new Error('Supply the independently provisioned D1 database ID');
  const url=new URL(input.origin);if(url.protocol!=='https:'||url.pathname!=='/'||url.search||url.hash||url.username||url.password)throw new Error('Supply the exact HTTPS tenant origin');
+ if(input.scheduleEnabled!==undefined&&typeof input.scheduleEnabled!=='boolean')throw new Error('scheduleEnabled must be a boolean');
  return {...input,origin:url.origin};
 }
 export function prepareInstance(input){
  const manifest=validateManifest(input),instanceToken=randomBytes(32).toString('hex');
+ const crons=manifest.scheduleEnabled===true?[HOSTED_CRON]:[];
  return {manifest,
-  bindings:{name:manifest.workerName,workers_dev:false,preview_urls:false,triggers:{crons:[HOSTED_CRON]},vars:{HOSTING_MODE:'hosted',AUTH_MODE:'standalone',INSTANCE_ID:manifest.instanceId,AUTH_BASE_URL:manifest.origin,SECRET_NAMESPACE:'yourfeed:'+manifest.instanceId,BACKGROUND_SCHEDULE_CONFIGURED:'true'},d1_databases:[{binding:'DB',database_name:manifest.databaseName,database_id:manifest.databaseId,migrations_dir:'drizzle'}],services:[{binding:'HOSTED_CONTROL_SERVICE',service:manifest.controlWorker}]},
+  bindings:{name:manifest.workerName,workers_dev:false,preview_urls:false,triggers:{crons},vars:{HOSTING_MODE:'hosted',AUTH_MODE:'standalone',INSTANCE_ID:manifest.instanceId,AUTH_BASE_URL:manifest.origin,SECRET_NAMESPACE:'yourfeed:'+manifest.instanceId,BACKGROUND_SCHEDULE_CONFIGURED:String(crons.length>0)},d1_databases:[{binding:'DB',database_name:manifest.databaseName,database_id:manifest.databaseId,migrations_dir:'drizzle'}],services:[{binding:'HOSTED_CONTROL_SERVICE',service:manifest.controlWorker}]},
   secrets:{APP_ENCRYPTION_KEY:randomBytes(32).toString('hex'),AUTH_SECRET:randomBytes(32).toString('hex'),HOSTED_INSTANCE_TOKEN:instanceToken},
   register:{operation:'register',instanceId:manifest.instanceId,origin:manifest.origin,databaseId:manifest.databaseId,instanceToken},
   marker:`-- Apply ONLY to the verified empty tenant DB after ALL core migrations.\n-- No existing data or identity is overwritten. No marker means admission stays locked.\nINSERT INTO meta(key,value) SELECT 'hosted:instance','${manifest.instanceId}' WHERE ${['content','sources','settings','feedback','reservations','analysis_cache','content_sources','content_aliases','content_search','auth_user','auth_session','auth_account','auth_verification','auth_rate'].map(table=>'NOT EXISTS(SELECT 1 FROM '+table+')').join(' AND ')} AND NOT EXISTS(SELECT 1 FROM meta WHERE key<>'seeded-v1');\n`
