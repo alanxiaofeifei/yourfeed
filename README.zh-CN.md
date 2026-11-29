@@ -11,7 +11,7 @@
 
 <a href="https://alanzhu.dev/#yourfeed-video"><img src="https://alanzhu.dev/assets/yourfeed-intro-zh-v1.jpg" width="320" alt="观看 YourFeed 首版中文介绍（55 秒）"></a>
 
-[MP4](https://alanzhu.dev/assets/yourfeed-intro-zh-v1.mp4) · [YourFeed](https://yourfeed.alanzhu.dev/)
+[MP4](https://alanzhu.dev/assets/yourfeed-intro-zh-v1.mp4) · [YourFeed](https://yourfeed-app.alanzhu.dev/)
 
 ## 首次配置教程视频
 
@@ -21,7 +21,7 @@
 
 [MP4](https://alanzhu.dev/assets/yourfeed-config-guide-zh-v1.mp4) · [字幕（WebVTT）](https://alanzhu.dev/assets/yourfeed-config-guide-zh-v1.zh.vtt)
 
-**项目／托管入口：**[yourfeed.alanzhu.dev](https://yourfeed.alanzhu.dev/)
+**项目／托管入口：**[yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)
 
 **如何登录：**这个地址不开放公众注册，也没有共享演示账户。运营者完成独立实例配置并分配邀请后，受邀用户才能进入自己的实例。没有邀请可以先看[界面截图](#界面预览)，或通过下方按钮部署自己的实例，再使用该实例配置的 `OWNER_EMAIL` 登录。现有站点已部署，不等于新增托管流程、邮件和免费容量已经通过生产验收。
 

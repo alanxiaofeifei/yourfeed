@@ -1,5 +1,9 @@
 # Hosting modes / 托管模式
 
+## Status 2026-11-29
+
+Only `yourfeed-app` is live, at [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/). Phase 1 retired `yourfeed-app-preview`, `yourfeed-control` (including its `/operator` Access flow), `yourfeed-member-001` and the original `yourfeed` Worker. Their custom domains were unbound, crons paused and workers.dev disabled. The Workers and D1 databases are retained pending deletion after 2026-12-13. The preview commands below are historical until the preview config is removed in a follow-up.
+
 ## Open self-service signup (issue #28)
 
 The separate **[yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)** service is deployed ([PR #29](https://github.com/alanxiaofeifei/yourfeed/pull/29), verified release details in [STATUS](STATUS.md)) and uses `HOSTING_MODE=multi`: one Worker, one shared authentication D1 (`AUTH_DB`), and one SQLite Durable Object (`TENANT_FEEDS`, `new_sqlite_classes`) per verified Better Auth user ID. Existing `yourfeed`, member-001 and invitation control resources retain their independent architecture below; this release does not migrate them. New users start with an empty library. Email OTP via Resend is the initial sign-in method; Google is hidden unless explicitly enabled.
