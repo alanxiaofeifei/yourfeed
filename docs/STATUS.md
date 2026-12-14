@@ -1,5 +1,21 @@
 # 当前项目状态
 
+## 2026-12-14（UTC+7）— 退役资源最终删除
+
+- Alan 于 15:17 批准最终删除退役资源。删除前已核对四个实例的仓库外私有备份，`SHA256SUMS` 中的 300 项全部校验通过。
+- 15:18 已通过 Cloudflare API 删除以下四个 Worker 及各自的同名 D1 数据库。
+
+  | 退役 Worker 与 D1 名称 | 已删除的 D1 ID |
+  | --- | --- |
+  | `yourfeed` | `2f8ce89f-a790-40f4-bcbb-7da74aee7613` |
+  | `yourfeed-member-001` | `45319705-2daf-40e9-ac7e-a94dd2daf55c` |
+  | `yourfeed-control` | `d7cdd77c-4105-4e35-93a5-040dba727b86` |
+  | `yourfeed-app-preview` | `76632946-58cf-48a6-ba6c-249252530259` |
+
+- `yourfeed-app-preview` 拥有 `TenantFeed` Durable Object 命名空间（`95198f4b973b4d88992c4ead32c50225`），因此删除该 Worker 时使用了 `force`，命名空间随之删除。
+- 同次删除的 Access 应用仅有「YourFeed hosting operator」（`11d48d9b-f578-4d05-bc18-11f7da09ea88`）。其他 Access 应用均未改动。
+- 删除退役资源前后，生产 Worker `yourfeed-app` 的版本均为 `38b7ceee-b7de-4753-ba10-e6e40cc665ef`，生产 D1 `yourfeed-app`（`a7cd3a0c-e4b9-4513-a1dc-e7f3d0c5dfb0`）与 DO 命名空间 `yourfeed-app_TenantFeed` 均仍在。删除后匿名检查中，`/api/health` 返回 200，`/` 返回 302 并跳转到 `/login`，`/api/sources` 返回 401。未使用真实邮箱注册。
+
 ## 2026-11-30（UTC+7）— 清理 PR #35 生产发布与 v0.4.1
 
 - Alan 于 2026-11-29 23:59（UTC+7）批准合并清理 PR、仅部署生产 Worker `yourfeed-app` 并打标签发布新版。退役 Worker、D1 和孤立的 Access 应用保留，待 2026-12-13 起由 Alan 确认。[PR #35](https://github.com/alanxiaofeifei/yourfeed/pull/35)
@@ -12,11 +28,11 @@
 - 附注标签 `v0.4.1` 指向上述合并提交，GitHub Release 已发布。[YourFeed v0.4.1 · Open signup service and post-retirement cleanup](https://github.com/alanxiaofeifei/yourfeed/releases/tag/v0.4.1)
 - 首次配置引导视频继续暂停，Google 登录仍暂缓。不要使用真实邮箱测试生产注册。[Issue #27](https://github.com/alanxiaofeifei/yourfeed/issues/27)
 
-## 当前状态（2026-11-30 UTC+7）
+## 当前状态（2026-12-14 UTC+7）
 
 - 唯一生产 Worker 为 `yourfeed-app`，使用 `wrangler.multi.jsonc`，运行版本 `38b7ceee-b7de-4753-ba10-e6e40cc665ef`，已包含 PR #35 的清理改动。[生产入口](https://yourfeed-app.alanzhu.dev/)
-- 最新发布标签 `v0.4.1` 与 `package.json` 版本 `0.4.1` 一致。本次文档 PR 合并后，主分支的 STATUS 将收录此次生产发布记录。
-- 四个退役 Worker 及各自的 D1 已停用并备份，最早可于 2026-12-13 经 Alan 再次确认后删除。孤立的 Cloudflare Access 应用「YourFeed hosting operator」仍待 Alan 决定。
+- 最新发布标签 `v0.4.1` 与 `package.json` 版本 `0.4.1` 一致。
+- 经 Alan 批准，四个退役 Worker 及各自的 D1 已于 2026-12-14 在备份校验通过后删除。孤立的 Cloudflare Access 应用「YourFeed hosting operator」已于同日删除。
 - 首次配置引导视频（Issue #27）继续暂停。Google 登录仍暂缓。
 
 以下按日期排列的章节为历史记录，当前状态以本节为准。
@@ -25,7 +41,7 @@
 
 - 经 Alan 批准，运维负责人已将旧实例下线。唯一生产入口为 [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/)，Worker 为 `yourfeed-app`。
 - 已解绑 `yourfeed`（`yourfeed.alanzhu.dev`）、`yourfeed-member-001`（`yourfeed-m1.alanzhu.dev`）和 `yourfeed-control`（`yourfeed-control.alanzhu.dev`）的自定义域名。控制服务的 `/operator` Access 入口及 workers.dev 预览实例 `yourfeed-app-preview` 均已停用。
-- 退役实例的定时任务已暂停，workers.dev 入口已关闭。对应的 Worker 和 D1 数据库保留至 2026-12-13 之后再删除。
+- 退役实例的定时任务已暂停，workers.dev 入口已关闭。当时保留的 Worker 和 D1 数据库已于 2026-12-14 删除。
 
 ## 2026-11-29（UTC+7）— 首次使用引导文案与空库按钮（yourfeed-app）
 
@@ -64,7 +80,7 @@
 
 首次使用引导（#11–#16 / PR #8）和 AI 速览（#21 / PR #22）已上线生产与 member-001，预览已拆除，不必重做。仍待执行：
 
-新增受邀实例计划 #26 已由 #28 的公开注册服务取代；member-001 保留，不自动迁移或联系成员。
+新增受邀实例计划 #26 已由 #28 的公开注册服务取代；member-001 保留，不自动迁移或联系成员（该实例已于 2026-12-14 删除）。
 
 - [Issue #27](https://github.com/alanxiaofeifei/yourfeed/issues/27) 首次使用配置引导视频（README 入口已有，成品视频未按上线后 UI 制作）
 
