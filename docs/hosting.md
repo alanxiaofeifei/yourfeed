@@ -1,8 +1,8 @@
 # Hosting modes / 托管模式
 
-## Status 2026-11-29
+## Status 2026-12-14
 
-Only `yourfeed-app` is live, at [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/). Phase 1 retired `yourfeed-app-preview`, `yourfeed-control` (including its `/operator` Access flow), `yourfeed-member-001` and the original `yourfeed` Worker. Their custom domains were unbound, crons paused and workers.dev disabled. The retired Workers and their D1 databases have been backed up. Deletion requires Alan’s confirmation on or after 2026-12-13.
+Only `yourfeed-app` is live, at [yourfeed-app.alanzhu.dev](https://yourfeed-app.alanzhu.dev/). Phase 1 retired `yourfeed-app-preview`, `yourfeed-control` (including its `/operator` Access flow), `yourfeed-member-001` and the original `yourfeed` Worker. Their custom domains were unbound, crons paused and workers.dev disabled. The retired Workers and their D1 databases have been backed up. After Alan approved deletion on 2026-12-14, all four retired Workers and their D1 databases were deleted. The “YourFeed hosting operator” Access application was deleted the same day.
 
 ## Open self-service signup (issue #28)
 
@@ -85,7 +85,7 @@ This workflow is source-level infrastructure, **not evidence that five live inst
 
 ### Operator console protection
 
-The operator CLI rejects the retired control origin. Alan will decide whether to retain its orphaned Access application. Self-hosted operators can protect their own `/operator` and `/admin` routes with Cloudflare Access. When Access requires a service token, supply both `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` in the local CLI environment. Keep `/health` and the member service-binding calls to `/internal/*` reachable. The control Worker requires an HMAC signature for every admin operation.
+The operator CLI rejects the retired control origin. Its orphaned Access application, “YourFeed hosting operator”, was deleted on 2026-12-14 with Alan’s approval. Self-hosted operators can protect their own `/operator` and `/admin` routes with Cloudflare Access. When Access requires a service token, supply both `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` in the local CLI environment. Keep `/health` and the member service-binding calls to `/internal/*` reachable. The control Worker requires an HMAC signature for every admin operation.
 
 ## Scheduled background refresh (hosted instances)
 
