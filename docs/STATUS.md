@@ -271,4 +271,17 @@
 - 旁白音频、截图等媒体文件与 2026-11-12 私有 SQL 备份已转存到 Google Drive `GrokBot-Archive-2026-12-19/yourfeed/`：https://drive.google.com/drive/folders/1brWwuwwwzmi8Ym0WsZoYMn0ToDqt9SHX ，**已上传并核实**（2026-12-19）：
   - `yourfeed-video-media-20261112.tar.gz`：https://drive.google.com/file/d/1l-CR4pVCu7w4MZtvfv4l6q5f8XcpEeTr/view?usp=drivesdk
   - `yourfeed-sql-backups-20261112.tar.gz`：https://drive.google.com/file/d/1ygZBUZyXKxWk1_tKVWt1rqxwW801zWqd/view?usp=drivesdk
-- 含未备份私有文件的其他 `/workspace/yourfeed-*` 目录（`yourfeed-hosting-20261112`、`yourfeed-motion-20261112`、`yourfeed-onboarding-20261112`、`yourfeed-onboarding-20261129`、`yourfeed-ops-20261114`、`yourfeed-providers-20261112`）暂保留在共享电脑。
+- 其余 7 个本地 YourFeed 目录（`yourfeed-hosting-20261112`、`yourfeed-motion-20261112`、`yourfeed-onboarding-20261112`、`yourfeed-onboarding-20261129`、`yourfeed-ops-20261114`、`yourfeed-providers-20261112`、`yourfeed-retire-final`）已按 Alan 2026-12-19 的指示整体打包为 `yourfeed-private-and-retire-20261219.tar.gz`（46.5 MB，48,796,271 字节，2,835 个条目），转存到 Google Drive `GrokBot-Archive-2026-12-19/yourfeed/`：
+  - 归档包：https://drive.google.com/file/d/1_Pe84P38RIz1e8a2CkB91tUs6fAj3mjB/view?usp=drivesdk
+  - 校验文件 `yourfeed-private-and-retire-20261219.tar.gz.sha256`（110 字节）：https://drive.google.com/file/d/1US-jgPtPPLBas3Ke26avbq_jVeSrhUUM/view?usp=drivesdk
+  - SHA-256：`38c8394a37c347c2e2c7070dea9e3f21943be48947efc48197abb483f856b402`
+  - 核实（2026-12-19）：Drive 上归档包大小与本地一致（48,796,271 字节），本地包 SHA-256 与上述值一致，解包后与 7 个本地目录逐文件比对无差异。
+  - 存储内容（仅描述，不含任何凭据值或个人邮箱）：
+    - `yourfeed-hosting-20261112`：多租户托管（hosting）的需求与笔记（`REQUEST.md`、`NOTES.md`）、截图，以及 `private/` 中的发布记录、验收/隔离测试结果与脚本、Access 应用与服务令牌配置、D1 标识与书签日志、租户配置，和 2026-11-12 托管前的生产 SQL 导出 `yourfeed-prod-pre-hosting.sql`。
+    - `yourfeed-motion-20261112`：动效/预览改版的计划、报告、agy 运行日志，`previews/` 下 alan-feed、mh、yourfeed 的预览产物，以及 `private-backup/` 中的发布清单、生产计数/schema/迁移记录、恢复演练结果和 2026-11-12 更新前的 SQL 备份（`yourfeed-before-update.sql`、加密副本 `.sql.enc` 及配套 `.key`、`.sha256`）。
+    - `yourfeed-onboarding-20261112`：首次使用引导 A–F 阶段及后续修改的任务/完成报告、计划、构建/单测/e2e/性能日志、各阶段截图、预览产物、调研材料、引导 PDF/文本，`private/` 中的预览登录配置与发布记录，以及本地仓库副本。
+    - `yourfeed-onboarding-20261129`：GRO-22 引导相关的 brief、计划、实现与审查报告、运行日志、截图，以及 `private/` 中 PR #32 之前的 `yourfeed-app` 认证 D1 SQL 导出及元数据。
+    - `yourfeed-ops-20261114`：`private/` 中成员定时更新与关闭 workers.dev 两次运维部署的清单、部署输出、配置和 tail 日志。
+    - `yourfeed-providers-20261112`：免费 AI 提供商接入的提示词、agy 运行日志、截图脚本、`shots/` 设置页截图、`private/` 中的部署清单/发布记录/书签与配置，以及本地仓库副本。
+    - `yourfeed-retire-final`：2026-12-14 退役资源最终删除时 agy、Claude、Codex 的提示词与输出。
+  - 该归档包含私有凭据、配置与数据导出，仅 Alan 的 Google 账号可见；本仓库不记录其中的任何凭据值或个人邮箱。
