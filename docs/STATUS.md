@@ -268,4 +268,7 @@
 ## 本地归档位置（2026-12-19）
 
 - 视频项目文本与源码已归档到分支 `docs/archive-video-20261112` 的 `docs/archive/video-20261112/`。
-- 旁白音频、截图等媒体文件与 2026-11-12 私有 SQL 备份计划转存到 Google Drive `GrokBot-Archive-2026-12-19/yourfeed/`：https://drive.google.com/drive/folders/1brWwuwwwzmi8Ym0WsZoYMn0ToDqt9SHX 。上传尚未完成前，原文件保留在共享电脑。
+- 旁白音频、截图等媒体文件与 2026-11-12 私有 SQL 备份已转存到 Google Drive `GrokBot-Archive-2026-12-19/yourfeed/`：https://drive.google.com/drive/folders/1brWwuwwwzmi8Ym0WsZoYMn0ToDqt9SHX ，**已上传并核实**（2026-12-19）：
+  - `yourfeed-video-media-20261112.tar.gz`：https://drive.google.com/file/d/1l-CR4pVCu7w4MZtvfv4l6q5f8XcpEeTr/view?usp=drivesdk
+  - `yourfeed-sql-backups-20261112.tar.gz`：https://drive.google.com/file/d/1ygZBUZyXKxWk1_tKVWt1rqxwW801zWqd/view?usp=drivesdk
+- 含未备份私有文件的其他 `/workspace/yourfeed-*` 目录（`yourfeed-hosting-20261112`、`yourfeed-motion-20261112`、`yourfeed-onboarding-20261112`、`yourfeed-onboarding-20261129`、`yourfeed-ops-20261114`、`yourfeed-providers-20261112`）暂保留在共享电脑。
