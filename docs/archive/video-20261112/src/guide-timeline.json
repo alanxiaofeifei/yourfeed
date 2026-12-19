@@ -1,0 +1,619 @@
+{
+ "fps": 30,
+ "duration": 154.484,
+ "endCard": 150.984,
+ "scenes": [
+  {
+   "id": "intro",
+   "title": "YourFeed 第一次配置",
+   "shot": null,
+   "focus": [],
+   "start": 0.0,
+   "end": 11.844,
+   "audioStart": 0.35,
+   "audio": "guide/audio/intro.mp3"
+  },
+  {
+   "id": "launcher",
+   "title": "首页的「新手引导」",
+   "shot": "01-home.png",
+   "focus": [
+    {
+     "name": "launcher",
+     "x": 361.2,
+     "y": 160.8,
+     "w": 127.22,
+     "h": 55.2
+    }
+   ],
+   "start": 11.844,
+   "end": 20.4,
+   "audioStart": 12.194,
+   "audio": "guide/audio/launcher.mp3"
+  },
+  {
+   "id": "menu",
+   "title": "继续或从头查看",
+   "shot": "02-tour-menu.png",
+   "focus": [
+    {
+     "name": "primary",
+     "x": 530.42,
+     "y": 339.68,
+     "w": 88.82,
+     "h": 52.8
+    }
+   ],
+   "start": 20.4,
+   "end": 28.14,
+   "audioStart": 20.75,
+   "audio": "guide/audio/menu.mp3"
+  },
+  {
+   "id": "step",
+   "title": "跟着高亮走",
+   "shot": "03-tour-step.png",
+   "focus": [
+    {
+     "name": "spotlight",
+     "x": 1429.2,
+     "y": 587.63,
+     "w": 94.8,
+     "h": 50.4
+    },
+    {
+     "name": "goto",
+     "x": 1002,
+     "y": 810.53,
+     "w": 88.82,
+     "h": 52.8
+    }
+   ],
+   "start": 28.14,
+   "end": 36.408,
+   "audioStart": 28.49,
+   "audio": "guide/audio/step.mp3"
+  },
+  {
+   "id": "prefcard",
+   "title": "偏好卡片",
+   "shot": "04-pref-card.png",
+   "focus": [
+    {
+     "name": "options",
+     "x": 562.8,
+     "y": 445.91,
+     "w": 794.4,
+     "h": 211.2
+    },
+    {
+     "name": "skip",
+     "x": 1244.38,
+     "y": 678.71,
+     "w": 112.82,
+     "h": 55.2
+    }
+   ],
+   "start": 36.408,
+   "end": 44.388,
+   "audioStart": 36.758,
+   "audio": "guide/audio/prefcard.mp3"
+  },
+  {
+   "id": "prefsources",
+   "title": "推荐的免费来源",
+   "shot": "05-pref-sources.png",
+   "focus": [
+    {
+     "name": "list",
+     "x": 562.8,
+     "y": 422.51,
+     "w": 794.4,
+     "h": 388.8
+    },
+    {
+     "name": "confirm",
+     "x": 562.8,
+     "y": 840.11,
+     "w": 154.8,
+     "h": 52.8
+    }
+   ],
+   "start": 44.388,
+   "end": 51.984,
+   "audioStart": 44.738,
+   "audio": "guide/audio/prefsources.mp3"
+  },
+  {
+   "id": "sources",
+   "title": "手动添加来源",
+   "shot": "06-sources.png",
+   "focus": [
+    {
+     "name": "url",
+     "x": 625.2,
+     "y": 539.38,
+     "w": 669.6,
+     "h": 50.4
+    },
+    {
+     "name": "add",
+     "x": 625.2,
+     "y": 272.98,
+     "w": 669.6,
+     "h": 615.71
+    }
+   ],
+   "start": 51.984,
+   "end": 59.052,
+   "audioStart": 52.334,
+   "audio": "guide/audio/sources.mp3"
+  },
+  {
+   "id": "curated",
+   "title": "从精选推荐里挑",
+   "shot": "07-curated.png",
+   "focus": [
+    {
+     "name": "item",
+     "x": 426,
+     "y": 700.16,
+     "w": 517.2,
+     "h": 255.45
+    },
+    {
+     "name": "addSelected",
+     "x": 1310.38,
+     "y": 976.8,
+     "w": 165.62,
+     "h": 51.6
+    }
+   ],
+   "start": 59.052,
+   "end": 65.04,
+   "audioStart": 59.402,
+   "audio": "guide/audio/curated.mp3"
+  },
+  {
+   "id": "update",
+   "title": "更新来源，开始阅读",
+   "shot": "01-home.png",
+   "focus": [
+    {
+     "name": "update",
+     "x": 1435.2,
+     "y": 593.63,
+     "w": 82.8,
+     "h": 38.4
+    }
+   ],
+   "start": 65.04,
+   "end": 72.804,
+   "audioStart": 65.39,
+   "audio": "guide/audio/update.mp3"
+  },
+  {
+   "id": "dislike",
+   "title": "不喜欢的内容",
+   "shot": "08-dislike.png",
+   "focus": [
+    {
+     "name": "dislike",
+     "x": 786.6,
+     "y": 613.95,
+     "w": 69.6,
+     "h": 43.2
+    }
+   ],
+   "start": 72.804,
+   "end": 76.656,
+   "audioStart": 73.154,
+   "audio": "guide/audio/dislike.mp3"
+  },
+  {
+   "id": "undo",
+   "title": "可以撤销",
+   "shot": "09-dislike-undo.png",
+   "focus": [
+    {
+     "name": "undo",
+     "x": 1108.21,
+     "y": 976.8,
+     "w": 60,
+     "h": 52.8
+    }
+   ],
+   "start": 76.656,
+   "end": 83.988,
+   "audioStart": 77.006,
+   "audio": "guide/audio/undo.mp3"
+  },
+  {
+   "id": "freeai",
+   "title": "免费 AI 通道",
+   "shot": "10-free-ai.png",
+   "focus": [
+    {
+     "name": "notice",
+     "x": 369.6,
+     "y": 214.46,
+     "w": 1466.4,
+     "h": 57.6
+    },
+    {
+     "name": "restore",
+     "x": 369.6,
+     "y": 354.98,
+     "w": 86.4,
+     "h": 43.2
+    }
+   ],
+   "start": 83.988,
+   "end": 97.776,
+   "audioStart": 84.338,
+   "audio": "guide/audio/freeai.mp3"
+  },
+  {
+   "id": "ownkey",
+   "title": "用自己的 AI Key（可选）",
+   "shot": "11-own-key.png",
+   "focus": [
+    {
+     "name": "provider",
+     "x": 369.6,
+     "y": 96.36,
+     "w": 1108.8,
+     "h": 72
+    },
+    {
+     "name": "key",
+     "x": 369.6,
+     "y": 427.67,
+     "w": 1108.8,
+     "h": 50.4
+    }
+   ],
+   "start": 97.776,
+   "end": 106.02,
+   "audioStart": 98.126,
+   "audio": "guide/audio/ownkey.mp3"
+  },
+  {
+   "id": "ownkey2",
+   "title": "测试后保存并应用",
+   "shot": "11-own-key-test.png",
+   "focus": [
+    {
+     "name": "cost",
+     "x": 369.6,
+     "y": 358.43,
+     "w": 1108.8,
+     "h": 375.54
+    },
+    {
+     "name": "test",
+     "x": 369.6,
+     "y": 761.57,
+     "w": 111.6,
+     "h": 43.2
+    },
+    {
+     "name": "save",
+     "x": 1649.98,
+     "y": 970.8,
+     "w": 192.02,
+     "h": 62.4
+    }
+   ],
+   "start": 106.02,
+   "end": 117.6,
+   "audioStart": 106.37,
+   "audio": "guide/audio/ownkey2.mp3"
+  },
+  {
+   "id": "youtube",
+   "title": "YouTube Key（可选）",
+   "shot": "12-youtube.png",
+   "focus": [
+    {
+     "name": "card",
+     "x": 338.4,
+     "y": 291.17,
+     "w": 1171.2,
+     "h": 371.49
+    },
+    {
+     "name": "key",
+     "x": 369.6,
+     "y": 508.95,
+     "w": 1108.8,
+     "h": 50.4
+    }
+   ],
+   "start": 117.6,
+   "end": 125.7,
+   "audioStart": 117.95,
+   "audio": "guide/audio/youtube.mp3"
+  },
+  {
+   "id": "refresh",
+   "title": "选择刷新方式",
+   "shot": "13-refresh.png",
+   "focus": [
+    {
+     "name": "mode",
+     "x": 369.6,
+     "y": 753.49,
+     "w": 672,
+     "h": 54
+    },
+    {
+     "name": "cost",
+     "x": 369.6,
+     "y": 635.89,
+     "w": 1466.4,
+     "h": 57.6
+    }
+   ],
+   "start": 125.7,
+   "end": 134.616,
+   "audioStart": 126.05,
+   "audio": "guide/audio/refresh.mp3"
+  },
+  {
+   "id": "scheduled",
+   "title": "后台定时更新",
+   "shot": "14-refresh-scheduled.png",
+   "focus": [
+    {
+     "name": "mode",
+     "x": 369.6,
+     "y": 753.49,
+     "w": 672,
+     "h": 54
+    },
+    {
+     "name": "interval",
+     "x": 369.6,
+     "y": 867.49,
+     "w": 672,
+     "h": 54
+    }
+   ],
+   "start": 134.616,
+   "end": 144.42,
+   "audioStart": 134.966,
+   "audio": "guide/audio/scheduled.mp3"
+  },
+  {
+   "id": "outro",
+   "title": "先读起来",
+   "shot": "15-finish.png",
+   "focus": [
+    {
+     "name": "region",
+     "x": 510.02,
+     "y": 160.8,
+     "w": 432,
+     "h": 852.83
+    }
+   ],
+   "start": 144.42,
+   "end": 150.984,
+   "audioStart": 144.77,
+   "audio": "guide/audio/outro.mp3"
+  }
+ ],
+ "cues": [
+  {
+   "start": 0.42,
+   "end": 4.197,
+   "text": "这段视频带你完成 YourFeed 的第一次配置。"
+  },
+  {
+   "start": 4.207,
+   "end": 7.804,
+   "text": "不填任何 Key，也能开始阅读"
+  },
+  {
+   "start": 7.814,
+   "end": 11.345,
+   "text": "设偏好、加来源、刷新，就够了。"
+  },
+  {
+   "start": 12.264,
+   "end": 15.646,
+   "text": "登录后，首页有一个「新手引导」按钮"
+  },
+  {
+   "start": 15.656,
+   "end": 19.951,
+   "text": "第一次会自动提示，之后随时可以点它重新打开。"
+  },
+  {
+   "start": 20.82,
+   "end": 24.377,
+   "text": "点开后选「继续上次」或「从头查看」"
+  },
+  {
+   "start": 24.387,
+   "end": 27.708,
+   "text": "进度会自动保存，随时可以接着做。"
+  },
+  {
+   "start": 28.56,
+   "end": 31.337999999999997,
+   "text": "每一步都会高亮要操作的位置。"
+  },
+  {
+   "start": 31.348,
+   "end": 35.91,
+   "text": "点「前往此处」直接跳过去，不想做的可以跳过。"
+  },
+  {
+   "start": 36.828,
+   "end": 40.834,
+   "text": "接着是十张偏好卡片，点选感兴趣的方向"
+  },
+  {
+   "start": 40.844,
+   "end": 43.953,
+   "text": "不确定就跳过，也可以自己填。"
+  },
+  {
+   "start": 44.808,
+   "end": 49.676,
+   "text": "选完会推荐免费的 RSS 来源，你确认才添加"
+  },
+  {
+   "start": 49.686,
+   "end": 51.533,
+   "text": "加错了也能撤销。"
+  },
+  {
+   "start": 52.404,
+   "end": 56.317,
+   "text": "也可以在菜单的「内容来源」里点「添加来源」"
+  },
+  {
+   "start": 56.327,
+   "end": 58.616,
+   "text": "粘贴一个 RSS 地址。"
+  },
+  {
+   "start": 59.472,
+   "end": 62.332,
+   "text": "或者在「精选推荐」里勾选几个"
+  },
+  {
+   "start": 62.342,
+   "end": 64.597,
+   "text": "再点「添加所选来源」。"
+  },
+  {
+   "start": 65.46,
+   "end": 70.359,
+   "text": "回到首页，点「更新来源」拉取内容，打开一条能读"
+  },
+  {
+   "start": 70.369,
+   "end": 72.36,
+   "text": "基础配置就完成了。"
+  },
+  {
+   "start": 73.224,
+   "end": 76.224,
+   "text": "不想看的内容，点「不喜欢」。"
+  },
+  {
+   "start": 77.076,
+   "end": 80.439,
+   "text": "卡片会马上隐藏，几秒内可以撤销"
+  },
+  {
+   "start": 80.449,
+   "end": 83.551,
+   "text": "推荐会跟着你的喜好慢慢调整。"
+  },
+  {
+   "start": 84.408,
+   "end": 87.952,
+   "text": "AI 是可选的，默认走免费的公开通道"
+  },
+  {
+   "start": 87.962,
+   "end": 89.398,
+   "text": "不用填 Key。"
+  },
+  {
+   "start": 89.408,
+   "end": 94.03999999999999,
+   "text": "它可能会慢、限流或失败，但不影响普通阅读"
+  },
+  {
+   "start": 94.05,
+   "end": 97.295,
+   "text": "改乱了，点「恢复默认」就行。"
+  },
+  {
+   "start": 98.196,
+   "end": 101.35799999999999,
+   "text": "想更稳定，可以往下看：选一家服务商"
+  },
+  {
+   "start": 101.368,
+   "end": 105.571,
+   "text": "比如 Groq，再填你自己的 API Key。"
+  },
+  {
+   "start": 106.44,
+   "end": 110.88,
+   "text": "用自己的 Key，费用由你自己的服务商账户承担。"
+  },
+  {
+   "start": 110.89,
+   "end": 114.60499999999999,
+   "text": "先点「测试连接」，再点「保存并应用」。"
+  },
+  {
+   "start": 114.615,
+   "end": 117.102,
+   "text": "Key 不要发给任何人。"
+  },
+  {
+   "start": 118.02,
+   "end": 120.039,
+   "text": "要看 YouTube 频道更新"
+  },
+  {
+   "start": 120.049,
+   "end": 124.222,
+   "text": "再单独填一个 YouTube Data API v3 的 Key"
+  },
+  {
+   "start": 124.232,
+   "end": 125.27,
+   "text": "不需要就跳过。"
+  },
+  {
+   "start": 126.12,
+   "end": 131.38500000000002,
+   "text": "最后，在设置的「存储与归档」里选刷新方式：手动"
+  },
+  {
+   "start": 131.395,
+   "end": 134.182,
+   "text": "或者打开首页时自动刷新。"
+  },
+  {
+   "start": 135.036,
+   "end": 137.126,
+   "text": "也可以后台定时更新。"
+  },
+  {
+   "start": 137.136,
+   "end": 138.735,
+   "text": "抓取订阅源免费"
+  },
+  {
+   "start": 138.745,
+   "end": 142.35600000000002,
+   "text": "后台 AI 分析用你自己的 Key"
+  },
+  {
+   "start": 142.366,
+   "end": 143.923,
+   "text": "费用由你承担。"
+  },
+  {
+   "start": 144.84,
+   "end": 147.28,
+   "text": "引导最后有一份配置清单。"
+  },
+  {
+   "start": 147.29,
+   "end": 150.49,
+   "text": "其他功能，都可以以后再配。"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+[
+ {
+  "id": "intro",
+  "shot": null,
+  "title": "YourFeed 第一次配置",
+  "sentences": [
+   "这段视频带你完成 YourFeed 的第一次配置。",
+   "不填任何 Key，也能开始阅读：设偏好、加来源、刷新，就够了。"
+  ]
+ },
+ {
+  "id": "launcher",
+  "shot": "01-home.png",
+  "focus": [
+   "launcher"
+  ],
+  "title": "首页的「新手引导」",
+  "sentences": [
+   "登录后，首页有一个「新手引导」按钮，第一次会自动提示，之后随时可以点它重新打开。"
+  ]
+ },
+ {
+  "id": "menu",
+  "shot": "02-tour-menu.png",
+  "focus": [
+   "primary"
+  ],
+  "title": "继续或从头查看",
+  "sentences": [
+   "点开后选「继续上次」或「从头查看」，进度会自动保存，随时可以接着做。"
+  ]
+ },
+ {
+  "id": "step",
+  "shot": "03-tour-step.png",
+  "focus": [
+   "spotlight",
+   "goto"
+  ],
+  "title": "跟着高亮走",
+  "sentences": [
+   "每一步都会高亮要操作的位置。点「前往此处」直接跳过去，不想做的可以跳过。"
+  ]
+ },
+ {
+  "id": "prefcard",
+  "shot": "04-pref-card.png",
+  "focus": [
+   "options",
+   "skip"
+  ],
+  "title": "偏好卡片",
+  "sentences": [
+   "接着是十张偏好卡片，点选感兴趣的方向，不确定就跳过，也可以自己填。"
+  ]
+ },
+ {
+  "id": "prefsources",
+  "shot": "05-pref-sources.png",
+  "focus": [
+   "list",
+   "confirm"
+  ],
+  "title": "推荐的免费来源",
+  "sentences": [
+   "选完会推荐免费的 RSS 来源，你确认才添加，加错了也能撤销。"
+  ]
+ },
+ {
+  "id": "sources",
+  "shot": "06-sources.png",
+  "focus": [
+   "url",
+   "add"
+  ],
+  "title": "手动添加来源",
+  "sentences": [
+   "也可以在菜单的「内容来源」里点「添加来源」，粘贴一个 RSS 地址。"
+  ]
+ },
+ {
+  "id": "curated",
+  "shot": "07-curated.png",
+  "focus": [
+   "item",
+   "addSelected"
+  ],
+  "title": "从精选推荐里挑",
+  "sentences": [
+   "或者在「精选推荐」里勾选几个，再点「添加所选来源」。"
+  ]
+ },
+ {
+  "id": "update",
+  "shot": "01-home.png",
+  "focus": [
+   "update"
+  ],
+  "title": "更新来源，开始阅读",
+  "sentences": [
+   "回到首页，点「更新来源」拉取内容，打开一条能读，基础配置就完成了。"
+  ]
+ },
+ {
+  "id": "dislike",
+  "shot": "08-dislike.png",
+  "focus": [
+   "dislike"
+  ],
+  "title": "不喜欢的内容",
+  "sentences": [
+   "不想看的内容，点「不喜欢」。"
+  ]
+ },
+ {
+  "id": "undo",
+  "shot": "09-dislike-undo.png",
+  "focus": [
+   "undo"
+  ],
+  "title": "可以撤销",
+  "sentences": [
+   "卡片会马上隐藏，几秒内可以撤销；推荐会跟着你的喜好慢慢调整。"
+  ]
+ },
+ {
+  "id": "freeai",
+  "shot": "10-free-ai.png",
+  "focus": [
+   "notice",
+   "restore"
+  ],
+  "title": "免费 AI 通道",
+  "sentences": [
+   "AI 是可选的，默认走免费的公开通道，不用填 Key。",
+   "它可能会慢、限流或失败，但不影响普通阅读；改乱了，点「恢复默认」就行。"
+  ]
+ },
+ {
+  "id": "ownkey",
+  "shot": "11-own-key.png",
+  "focus": [
+   "provider",
+   "key"
+  ],
+  "title": "用自己的 AI Key（可选）",
+  "sentences": [
+   "想更稳定，可以往下看：选一家服务商，比如 Groq，再填你自己的 API Key。"
+  ]
+ },
+ {
+  "id": "ownkey2",
+  "shot": "11-own-key-test.png",
+  "focus": [
+   "cost",
+   "test",
+   "save"
+  ],
+  "title": "测试后保存并应用",
+  "sentences": [
+   "用自己的 Key，费用由你自己的服务商账户承担。",
+   "先点「测试连接」，再点「保存并应用」。Key 不要发给任何人。"
+  ]
+ },
+ {
+  "id": "youtube",
+  "shot": "12-youtube.png",
+  "focus": [
+   "card",
+   "key"
+  ],
+  "title": "YouTube Key（可选）",
+  "sentences": [
+   "要看 YouTube 频道更新，再单独填一个 YouTube Data API v3 的 Key；不需要就跳过。"
+  ]
+ },
+ {
+  "id": "refresh",
+  "shot": "13-refresh.png",
+  "focus": [
+   "mode",
+   "cost"
+  ],
+  "title": "选择刷新方式",
+  "sentences": [
+   "最后，在设置的「存储与归档」里选刷新方式：手动，或者打开首页时自动刷新。"
+  ]
+ },
+ {
+  "id": "scheduled",
+  "shot": "14-refresh-scheduled.png",
+  "focus": [
+   "mode",
+   "interval"
+  ],
+  "title": "后台定时更新",
+  "sentences": [
+   "也可以后台定时更新。抓取订阅源免费；后台 AI 分析用你自己的 Key，费用由你承担。"
+  ]
+ },
+ {
+  "id": "outro",
+  "shot": "15-finish.png",
+  "focus": [
+   "region"
+  ],
+  "title": "先读起来",
+  "sentences": [
+   "引导最后有一份配置清单。其他功能，都可以以后再配。"
+  ]
+ }
+]

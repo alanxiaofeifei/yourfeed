@@ -264,3 +264,8 @@
 - 生产 `yourfeed` 目前没有任何 cron（任务假设"复用生产 cron"不成立）；如需生产也定时更新，需单独批准。Workers Free 每账号最多 5 个 cron，生产 + 5 个名额会超出。
 - /operator Cloudflare Access：**未完成，阻塞**。当前 API token 创建 Access 应用返回 `1010 auth.forbidden`（organizations / groups 读取也返回 Authentication error）。需要 Alan 给 token 增加账户权限 `Access: Apps and Policies — Edit`（若同时保护 `/admin` 供本机脚本调用，还需 `Access: Service Tokens — Edit`），或在 Zero Trust 控制台手动创建。建议配置：Self-hosted 应用 `yourfeed-control.alanzhu.dev/operator`，Allow 仅 `alan.xiaofei224@gmail.com`，会话 1h；不要覆盖 `/internal/*`（成员实例调用）和 `/health`。`/operator` 目前仍公开返回页面，但 `/admin` 操作需 HMAC 签名 + nonce。（该入口已于 2026-11-29 下线，见顶部当前状态）
 - 下一步：Alan 补权限后按上面配置创建 Access 应用并验证匿名 `/operator` 302 到 `alaninsights.cloudflareaccess.com`，成员实例路径不受影响。
+
+## 本地归档位置（2026-12-19）
+
+- 视频项目文本与源码已归档到分支 `docs/archive-video-20261112` 的 `docs/archive/video-20261112/`。
+- 旁白音频、截图等媒体文件与 2026-11-12 私有 SQL 备份计划转存到 Google Drive `GrokBot-Archive-2026-12-19/yourfeed/`：https://drive.google.com/drive/folders/1brWwuwwwzmi8Ym0WsZoYMn0ToDqt9SHX 。上传尚未完成前，原文件保留在共享电脑。

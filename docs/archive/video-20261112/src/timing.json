@@ -1,0 +1,134 @@
+{
+  "fps": 30,
+  "duration": 54.5,
+  "audio": "narration-openai.wav",
+  "audioOffsetFrames": 18,
+  "audioDuration": 52.65,
+  "audioTailPad": 1.25,
+  "provider": "OpenAI (existing cached WAV; no synthesis during alignment)",
+  "model": "gpt-4o-mini-tts",
+  "voice": "cedar",
+  "rate": "Original cached audio; no speed or pitch change",
+  "alignment": "Offline Vosk small-cn-0.22 word anchors + ffmpeg silence verification; see timing-alignment.json",
+  "scenes": [
+    {
+      "id": "opening",
+      "start": 0,
+      "voiceStart": 0.6,
+      "end": 6.633333
+    },
+    {
+      "id": "personal",
+      "start": 6.633333,
+      "voiceStart": 6.96,
+      "end": 14.5
+    },
+    {
+      "id": "sources",
+      "start": 14.5,
+      "voiceStart": 14.79,
+      "end": 21.8
+    },
+    {
+      "id": "key",
+      "start": 21.8,
+      "voiceStart": 22.08,
+      "end": 31.333333
+    },
+    {
+      "id": "save",
+      "start": 31.333333,
+      "voiceStart": 31.65,
+      "end": 40.1
+    },
+    {
+      "id": "open",
+      "start": 40.1,
+      "voiceStart": 40.44,
+      "end": 48.866667
+    },
+    {
+      "id": "closing",
+      "start": 48.866667,
+      "voiceStart": 49.11,
+      "end": 54.5
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.6,
+      "end": 3.06,
+      "text": "每天，信息都在涌来。"
+    },
+    {
+      "start": 3.27,
+      "end": 6.42,
+      "text": "少一点噪声，多一点自己的方向。"
+    },
+    {
+      "start": 6.93,
+      "end": 10.8,
+      "text": "YourFeed，是一份由 AI 整理的个人新闻流。"
+    },
+    {
+      "start": 11.28,
+      "end": 14.34,
+      "text": "把分散的阅读，变成自己的新闻页。"
+    },
+    {
+      "start": 14.76,
+      "end": 17.43,
+      "text": "从科技、文化，到科学。"
+    },
+    {
+      "start": 17.76,
+      "end": 21.63,
+      "text": "来源由你选择，关注什么，也由你决定。"
+    },
+    {
+      "start": 22.05,
+      "end": 26.31,
+      "text": "带上自己的 AI API Key，选择适合的模型。"
+    },
+    {
+      "start": 26.73,
+      "end": 31.11,
+      "text": "多家提供商有免费额度，也支持更多选择。"
+    },
+    {
+      "start": 31.62,
+      "end": 34.32,
+      "text": "来不及读，就放进「稍后再看」。"
+    },
+    {
+      "start": 34.71,
+      "end": 37.38,
+      "text": "遇到好内容，点下「我喜欢」。"
+    },
+    {
+      "start": 37.77,
+      "end": 39.9,
+      "text": "让阅读，留下线索。"
+    },
+    {
+      "start": 40.41,
+      "end": 44.25,
+      "text": "YourFeed 开源，可以自行部署在 Cloudflare。"
+    },
+    {
+      "start": 44.61,
+      "end": 48.72,
+      "text": "也有邀请制托管选项，按自己的方式开始。"
+    },
+    {
+      "start": 49.08,
+      "end": 49.87,
+      "text": "YourFeed。"
+    },
+    {
+      "start": 50.1,
+      "end": 53.25,
+      "text": "少一点噪声，多一点自己的方向。"
+    }
+  ]
+}

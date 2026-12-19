@@ -1,0 +1,149 @@
+{
+  "sourceAudio": "narration-openai.wav",
+  "sourceSha256": "01dd98f65b64af24c41278a8112b8ef696e25463a2c5f03c8e87e4efbff6e22c",
+  "decodedPcmSamples": 1263600,
+  "sampleRate": 24000,
+  "sourceDuration": 52.65,
+  "method": "Unconstrained offline Vosk Mandarin recognition, script-to-transcript sentence review, ffmpeg -35dB/150ms silence confirmation of all six scene cuts. Original text never replaced by ASR output.",
+  "recognizer": "vosk 0.3.45; vosk-model-small-cn-0.22",
+  "modelDownload": "https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip",
+  "uncertainty": "Estimated sentence/word-edge uncertainty roughly +/-0.10s to +/-0.15s, not an empirically measured error bound; not phoneme forced alignment or human listening. English brand/provider words were mistranscribed but their phrase spans and adjacent Chinese anchors establish all 15 sentences. Initial word begins at source time zero, so its onset cannot be independently bounded before the file.",
+  "compositionContract": "Play unmodified source WAV inside Sequence from=timing.audioOffsetFrames (18 frames / 0.600s). All scene/cue times already include that offset; do not offset twice. Composition 1635 frames / 54.500s; source ends at 53.250s leaving 1.250s closing hold.",
+  "cueEdgePolicy": "30ms lead before ASR word start; 120ms linger after ASR word end, clipped to source duration; caption display quantized by composition to 30fps.",
+  "sourceSentenceAnchors": [
+    {
+      "text": "每天，信息都在涌来。",
+      "start": 0.0,
+      "end": 2.34,
+      "recognized": "每天 信息 都 在 用来"
+    },
+    {
+      "text": "少一点噪声，多一点自己的方向。",
+      "start": 2.7,
+      "end": 5.7,
+      "recognized": "少 一点 噪声 多一点 自己 的 方向"
+    },
+    {
+      "text": "YourFeed，是一份由 AI 整理的个人新闻流。",
+      "start": 6.36,
+      "end": 10.08,
+      "recognized": "游戏 是 一份 由 哎 整理 的 个人 新闻 牛"
+    },
+    {
+      "text": "把分散的阅读，变成自己的新闻页。",
+      "start": 10.71,
+      "end": 13.62,
+      "recognized": "把 分散 的 阅读 变成 自己 的 新闻界"
+    },
+    {
+      "text": "从科技、文化，到科学。",
+      "start": 14.19,
+      "end": 16.71,
+      "recognized": "从 科技 文化 到 科学"
+    },
+    {
+      "text": "来源由你选择，关注什么，也由你决定。",
+      "start": 17.19,
+      "end": 20.91,
+      "recognized": "来源 由 你 选择 关注 什么 也 由 你 决定"
+    },
+    {
+      "text": "带上自己的 AI API Key，选择适合的模型。",
+      "start": 21.48,
+      "end": 25.59,
+      "recognized": "带 上 自己 的 哎 哎 气 选择 适合 的 模型"
+    },
+    {
+      "text": "多家提供商有免费额度，也支持更多选择。",
+      "start": 26.16,
+      "end": 30.39,
+      "recognized": "多家 提供商 有 免费 额度 也 支持 更多 选择"
+    },
+    {
+      "text": "来不及读，就放进「稍后再看」。",
+      "start": 31.05,
+      "end": 33.6,
+      "recognized": "来不及 读 就 放 进 稍后 再 看"
+    },
+    {
+      "text": "遇到好内容，点下「我喜欢」。",
+      "start": 34.14,
+      "end": 36.66,
+      "recognized": "遇到 好 内容 殿下 我喜欢"
+    },
+    {
+      "text": "让阅读，留下线索。",
+      "start": 37.2,
+      "end": 39.18,
+      "recognized": "让 阅读 留下 线索"
+    },
+    {
+      "text": "YourFeed 开源，可以自行部署在 Cloudflare。",
+      "start": 39.84,
+      "end": 43.53,
+      "recognized": "要 说 的 开源 可以 自行 部署 在 着 此外"
+    },
+    {
+      "text": "也有邀请制托管选项，按自己的方式开始。",
+      "start": 44.04,
+      "end": 48.0,
+      "recognized": "也有 邀请 至 托管 选项 按 自己 的 方式 开始"
+    },
+    {
+      "text": "YourFeed。",
+      "start": 48.51,
+      "end": 49.15,
+      "recognized": "游戏"
+    },
+    {
+      "text": "少一点噪声，多一点自己的方向。",
+      "start": 49.53,
+      "end": 52.56,
+      "recognized": "少 一点 噪声 多一点 自己 的 方向"
+    }
+  ],
+  "sceneSilenceEvidence": [
+    {
+      "nextScene": "personal",
+      "sourceSilenceStart": 5.62425,
+      "sourceSilenceEnd": 6.428458,
+      "sourceCut": 6.033333,
+      "compositionCut": 6.633333
+    },
+    {
+      "nextScene": "sources",
+      "sourceSilenceStart": 13.533333,
+      "sourceSilenceEnd": 14.252,
+      "sourceCut": 13.9,
+      "compositionCut": 14.5
+    },
+    {
+      "nextScene": "key",
+      "sourceSilenceStart": 20.837792,
+      "sourceSilenceEnd": 21.55175,
+      "sourceCut": 21.2,
+      "compositionCut": 21.8
+    },
+    {
+      "nextScene": "save",
+      "sourceSilenceStart": 30.334375,
+      "sourceSilenceEnd": 31.118875,
+      "sourceCut": 30.733333,
+      "compositionCut": 31.333333
+    },
+    {
+      "nextScene": "open",
+      "sourceSilenceStart": 39.119792,
+      "sourceSilenceEnd": 39.849375,
+      "sourceCut": 39.5,
+      "compositionCut": 40.1
+    },
+    {
+      "nextScene": "closing",
+      "sourceSilenceStart": 47.943417,
+      "sourceSilenceEnd": 48.587792,
+      "sourceCut": 48.266667,
+      "compositionCut": 48.866667
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+已完成：15 张指定截图及 1 张测试按钮补充图，均为 1920×1080，已逐张检查，Playwright 验证通过。
+
+- [截图说明与限制](/workspace/yourfeed-video-20261112/guide/shots/SHOTS.md)
+- [目标坐标 boxes.json](/workspace/yourfeed-video-20261112/guide/shots/boxes.json)
+
+未修改应用源码，未提交、推送、部署或访问远程环境。

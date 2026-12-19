@@ -1,0 +1,29 @@
+{
+  "name": "yourfeed-intro-zh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone editorial YourFeed Chinese intro — synthetic demo only",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "render": "node scripts/render.mjs",
+    "stills": "node scripts/render.mjs --stills",
+    "verify": "python3 scripts/verify.py",
+    "tts": "node scripts/openai-tts.mjs",
+    "render:guide": "node scripts/render-guide.mjs",
+    "stills:guide": "node scripts/render-guide.mjs --stills",
+    "timeline:guide": "python3 guide/build_timeline.py"
+  },
+  "dependencies": {
+    "remotion": "4.0.543",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3"
+  }
+}
